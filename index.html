@@ -276,6 +276,8 @@ img{-webkit-touch-callout:none}
 .fl-q .chipbtn[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--ink)}
 .day-sum{color:var(--accent);font-weight:700}
 .err-line{margin:0;color:var(--bad);font-size:13.5px;font-weight:600}
+.sleep-now.stale{background:linear-gradient(135deg,#3B3017,#40281D)}
+.sleep-now.stale .tx small{color:#EBD9B4}
 #gmenu-bg{position:fixed;inset:0;z-index:19;background:rgba(8,8,10,.42);opacity:0;transition:opacity .18s ease-out}
 #gmenu-bg.on{opacity:1}
 #gmenu{position:fixed;z-index:21;bottom:calc(74px + env(safe-area-inset-bottom,0px));width:248px;background:var(--surface2);border-radius:22px;padding:6px;box-shadow:0 18px 44px -10px rgba(0,0,0,.75),0 2px 8px rgba(0,0,0,.35);opacity:0;transform:translateY(10px) scale(.94);transition:opacity .2s cubic-bezier(.16,1,.3,1),transform .26s cubic-bezier(.16,1,.3,1)}
@@ -468,6 +470,7 @@ button.sm{padding:7px 13px;font-size:12.5px}
 .hint{border-radius:var(--r-md);padding:11px 14px;font-size:13.5px;line-height:1.5;background:var(--accent-soft);color:#DCE7FF;margin-top:10px}
 .hint b{color:#fff}.hint a{color:var(--accent);font-weight:700}
 .hint.warn{background:var(--warn-soft);color:#F7DFA6}.hint.bad{background:var(--bad-soft);color:#FFC7BE}.hint.good{background:var(--good-soft);color:#BFF0D8}
+.netbar.bad{background:var(--bad-soft);color:var(--bad)}
 .netbar{display:flex;align-items:center;gap:10px;background:var(--warn-soft);color:var(--warn);border-radius:99px;padding:6px 6px 6px 14px;font-size:13px;font-weight:600;margin-bottom:14px}
 .netbar i{flex:none;width:8px;height:8px;border-radius:50%;background:var(--warn);animation:tw 1.6s ease-in-out infinite}
 .netbar span{flex:1}.netbar button{color:var(--warn);background:rgba(0,0,0,.25)}
@@ -792,7 +795,7 @@ button.sm{padding:7px 13px;font-size:12.5px}
     <button type="button" class="bi" data-grp="rep" aria-haspopup="menu" aria-expanded="false" aria-controls="gmenu"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4.5h6v2.5H9z"/><path d="M7.5 5.5H6a1.5 1.5 0 0 0-1.5 1.5v12A1.5 1.5 0 0 0 6 20.5h12a1.5 1.5 0 0 0 1.5-1.5V7A1.5 1.5 0 0 0 18 5.5h-1.5"/><path d="M8.5 12.5l2 2 4.5-4.5"/></svg></i><span>Laporan<svg class="car" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 6.5 5 3.5l3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
 </nav>
 <div id="gmenu-bg" hidden></div><div id="gmenu" role="menu" hidden></div>
-<div id="pnm" hidden role="dialog" aria-modal="true" aria-labelledby="pnm-t"><div class="edm-card"><div class="edm-top"><b id="pnm-t">Yang baru di Jurnal Gia</b><button type="button" class="ghost icon-btn" data-act="pn-close" aria-label="Tutup">✕</button></div><div class="pn-v"><h3>17 Nov<span>Terbaru</span></h3><ul><li>Catatan dan Tulis digabung jadi satu menu Catatan yang menyala di navigasi bawah. Ketuk, pilih jenisnya, langsung bisa nulis atau lihat riwayatnya.</li><li>Tiap pilihan di menu Catatan nunjukin sudah berapa kali dicatat hari ini.</li><li>Buka halaman catatan ga langsung munculin keyboard lagi. Keyboard baru keluar pas kolomnya diketuk.</li><li>Tumbuh kembang pindah ke dalam menu Catatan. Navigasi bawah tinggal Beranda, Catatan, Laporan.</li><li>Menu Laporan muncul dari tombolnya di bawah, tab di atas layar dihapus.</li><li>Tombol tidur jadi lebih ringkas: Tidur dan Bangun, dan kartunya lebih kecil.</li><li>Form catat sekarang dilipat. Ketuk judulnya (tombol +) buat buka, jadi riwayat langsung kelihatan.</li><li>Riwayat cuma nampilin 7 hari terakhir, sisanya lewat tombol Lihat 7 hari sebelumnya.</li><li>Suplemen punya kalender 14 hari, langsung kelihatan hari yang kelewat.</li><li>Pola dan pertanyaan dokter diberi tanda tanggal ditulis, tiap poin bisa dibuka buat baca lengkap.</li><li>Timeline dobel di Grafik dihapus, grafik per jam lebih besar dan gampang dibaca.</li><li>Kartu tidur yang baru mulai sekarang tulis "baru mulai", bukan 0m.</li><li>Kartu Bangun di Beranda sekarang menunjukkan jam bangun, dan tidur malam yang tercatat di tanggal bangun tidak lagi muncul sebagai "baru".</li><li>Catatan baru: Cairan. Catat ASI perah, ASI langsung, susu formula, air putih, atau minuman lain, lengkap dengan ml. Total hari ini dan 7 hari terakhir langsung kelihatan, dan ikut masuk ke timeline dan Export Excel.</li><li>Lebih rapi di Safari iPhone: kolom tanggal dan jam tidak melebar keluar lagi, ada ikon kalender dan jam, tombol tidak memunculkan menu salin saat ditekan lama, dan ada efek tekan seperti app.</li><li>Bisa dipasang ke Home Screen lewat Safari (Share, Add to Home Screen): ada ikon Jurnal Gia, kebuka full screen, dan halaman tetap bisa dibuka saat sinyal hilang.</li><li>Pengingat makan di Beranda dibikin ringkas: titik kuning berkedip plus tombol tiap makan yang belum dicatat, termasuk yang kemarin. Pagi dihitung lewat jam 10, siang lewat jam 14, sore lewat jam 18.30.</li><li>Navigasi bawah sekarang punya efek gelembung: ikonnya membal dan gelembung kecil naik tiap diketuk.</li><li>Pola: jumlah bahan yang sudah Gia coba tampil di atas, daftar bahan dipendekkan jadi 8 teratas dengan tombol Lihat semua.</li><li>Label lama dirapikan: Mommy, Kondisi, Untuk dokter.</li><li>Aktivitas Lainnya sekarang bisa diisi namanya, dan nama itu yang muncul di riwayat.</li><li>Tombol pilihan cepat Vitamin D di Suplemen dihapus. Nama suplemen yang pernah dicatat tetap muncul sebagai saran saat mengetik.</li><li>Riwayat Tumbuh kembang lebih rapi: satuan kg dan cm ada di bawah angkanya.</li></ul></div><div class="pn-v"><h3>16 Nov</h3><ul><li>Laporan: export tinggal PDF dan Excel. PDF-nya sekarang didesain ala Jurnal Gia, lengkap dengan grafik, sebaran BAB, foto pup, dan catatan harian.</li><li>Obat dan suplemen di Laporan dihapus, pakai halaman Suplemen.</li><li>Tombol + sekarang namanya Tulis, menu Tumbuh Kembang di bawah jadi Tumbang.</li><li>Sapaan dan menu jadi Mommy dan Daddy.</li><li>62 foto pup masuk sesuai tanggal dan jamnya, semua kotak 1:1. Foto BAB baru otomatis dipotong kotak.</li><li>Foto pup yang sempat error sudah diganti.</li><li>Timeline Beranda bisa digeser ke hari lain.</li><li>Kondisi: pilihan seberapa parah dihapus, keluhan perut dan makan tidak dobel lagi di riwayat Kondisi.</li><li>Ketuk Beranda 3 kali buat buka catatan update ini.</li></ul></div><div class="pn-v"><h3>Sebelumnya</h3><ul><li>Export Excel ke samping, satu baris per hari: menu, suplemen, BAB, tidur, respon, aktivitas.</li><li>Semua riwayat tinggal ketuk untuk ubah atau hapus, lewat popup.</li><li>Keluhan jadi Kondisi, ada pilihan Lagi bagus.</li><li>Catatan Suplemen baru, Reminder seperti app reminder biasa.</li><li>Grafik dan timeline harian pindah ke Laporan.</li><li>Data 9 sampai 12 Nov dari spreadsheet sudah masuk.</li><li>Navigasi bawah baru dengan tombol + di tengah, plus catatan Aktivitas.</li></ul></div></div></div>
+<div id="pnm" hidden role="dialog" aria-modal="true" aria-labelledby="pnm-t"><div class="edm-card"><div class="edm-top"><b id="pnm-t">Yang baru di Jurnal Gia</b><button type="button" class="ghost icon-btn" data-act="pn-close" aria-label="Tutup">✕</button></div><div class="pn-v"><h3>17 Nov<span>Terbaru</span></h3><ul><li>Catatan dan Tulis digabung jadi satu menu Catatan yang menyala di navigasi bawah. Ketuk, pilih jenisnya, langsung bisa nulis atau lihat riwayatnya.</li><li>Tiap pilihan di menu Catatan nunjukin sudah berapa kali dicatat hari ini.</li><li>Buka halaman catatan ga langsung munculin keyboard lagi. Keyboard baru keluar pas kolomnya diketuk.</li><li>Tumbuh kembang pindah ke dalam menu Catatan. Navigasi bawah tinggal Beranda, Catatan, Laporan.</li><li>Menu Laporan muncul dari tombolnya di bawah, tab di atas layar dihapus.</li><li>Tombol tidur jadi lebih ringkas: Tidur dan Bangun, dan kartunya lebih kecil.</li><li>Form catat sekarang dilipat. Ketuk judulnya (tombol +) buat buka, jadi riwayat langsung kelihatan.</li><li>Riwayat cuma nampilin 7 hari terakhir, sisanya lewat tombol Lihat 7 hari sebelumnya.</li><li>Suplemen punya kalender 14 hari, langsung kelihatan hari yang kelewat.</li><li>Pola dan pertanyaan dokter diberi tanda tanggal ditulis, tiap poin bisa dibuka buat baca lengkap.</li><li>Timeline dobel di Grafik dihapus, grafik per jam lebih besar dan gampang dibaca.</li><li>Kartu tidur yang baru mulai sekarang tulis "baru mulai", bukan 0m.</li><li>Perbaikan tidur: catatan yang gagal terkirim karena server Google sedang gangguan sekarang dikirim ulang otomatis, tidak hilang lagi. Kalau tetap gagal, muncul pita merah dengan tombol Kirim ulang.</li><li>Tidur yang lupa ditutup (siang lebih dari 6 jam, malam lebih dari 16 jam) tidak lagi ditutup dengan tombol Bangun. Muncul kartu "belum ditutup" untuk isi jam bangunnya.</li><li>Kartu Bangun di Beranda sekarang menunjukkan jam bangun, dan tidur malam yang tercatat di tanggal bangun tidak lagi muncul sebagai "baru".</li><li>Catatan baru: Cairan. Catat ASI perah, ASI langsung, susu formula, air putih, atau minuman lain, lengkap dengan ml. Total hari ini dan 7 hari terakhir langsung kelihatan, dan ikut masuk ke timeline dan Export Excel.</li><li>Lebih rapi di Safari iPhone: kolom tanggal dan jam tidak melebar keluar lagi, ada ikon kalender dan jam, tombol tidak memunculkan menu salin saat ditekan lama, dan ada efek tekan seperti app.</li><li>Bisa dipasang ke Home Screen lewat Safari (Share, Add to Home Screen): ada ikon Jurnal Gia, kebuka full screen, dan halaman tetap bisa dibuka saat sinyal hilang.</li><li>Pengingat makan di Beranda dibikin ringkas: titik kuning berkedip plus tombol tiap makan yang belum dicatat, termasuk yang kemarin. Pagi dihitung lewat jam 10, siang lewat jam 14, sore lewat jam 18.30.</li><li>Navigasi bawah sekarang punya efek gelembung: ikonnya membal dan gelembung kecil naik tiap diketuk.</li><li>Pola: jumlah bahan yang sudah Gia coba tampil di atas, daftar bahan dipendekkan jadi 8 teratas dengan tombol Lihat semua.</li><li>Label lama dirapikan: Mommy, Kondisi, Untuk dokter.</li><li>Aktivitas Lainnya sekarang bisa diisi namanya, dan nama itu yang muncul di riwayat.</li><li>Tombol pilihan cepat Vitamin D di Suplemen dihapus. Nama suplemen yang pernah dicatat tetap muncul sebagai saran saat mengetik.</li><li>Riwayat Tumbuh kembang lebih rapi: satuan kg dan cm ada di bawah angkanya.</li></ul></div><div class="pn-v"><h3>16 Nov</h3><ul><li>Laporan: export tinggal PDF dan Excel. PDF-nya sekarang didesain ala Jurnal Gia, lengkap dengan grafik, sebaran BAB, foto pup, dan catatan harian.</li><li>Obat dan suplemen di Laporan dihapus, pakai halaman Suplemen.</li><li>Tombol + sekarang namanya Tulis, menu Tumbuh Kembang di bawah jadi Tumbang.</li><li>Sapaan dan menu jadi Mommy dan Daddy.</li><li>62 foto pup masuk sesuai tanggal dan jamnya, semua kotak 1:1. Foto BAB baru otomatis dipotong kotak.</li><li>Foto pup yang sempat error sudah diganti.</li><li>Timeline Beranda bisa digeser ke hari lain.</li><li>Kondisi: pilihan seberapa parah dihapus, keluhan perut dan makan tidak dobel lagi di riwayat Kondisi.</li><li>Ketuk Beranda 3 kali buat buka catatan update ini.</li></ul></div><div class="pn-v"><h3>Sebelumnya</h3><ul><li>Export Excel ke samping, satu baris per hari: menu, suplemen, BAB, tidur, respon, aktivitas.</li><li>Semua riwayat tinggal ketuk untuk ubah atau hapus, lewat popup.</li><li>Keluhan jadi Kondisi, ada pilihan Lagi bagus.</li><li>Catatan Suplemen baru, Reminder seperti app reminder biasa.</li><li>Grafik dan timeline harian pindah ke Laporan.</li><li>Data 9 sampai 12 Nov dari spreadsheet sudah masuk.</li><li>Navigasi bawah baru dengan tombol + di tengah, plus catatan Aktivitas.</li></ul></div></div></div>
 <div id="edm" hidden role="dialog" aria-modal="true" aria-labelledby="edm-t"><div class="edm-card"><div class="edm-top"><b id="edm-t">Ubah catatan</b><button type="button" class="ghost icon-btn" data-act="edit-cancel" aria-label="Tutup">✕</button></div><div id="edm-body"></div><div id="edm-foot"></div></div></div>
 <div id="toast" hidden></div>
 <input type="file" id="ph-input" accept="image/*" multiple hidden>
@@ -838,12 +841,16 @@ function bsLabel(s){return s.bristolMax&&s.bristolMax!==s.bristol?s.bristol+'-'+
 /* ---------- data layer (Google Sheets lewat Apps Script) ---------- */
 const HAS_GS=true;
 const API='https://script.google.com/macros/s/AKfycbx3Jk5-uOfDpWNTmczGQkTCSodmoO2D9XvWzq_y7t0mmQEwQUmyYl__0MHY8cPUfliz/exec';
-async function call(fn,...args){const r=await fetch(API,{method:'POST',body:JSON.stringify({fn,args}),credentials:'omit',redirect:'follow'});if(!r.ok)throw new Error('HTTP '+r.status);const j=await r.json();if(j.error)throw new Error(j.error);return j.result}
+async function call(fn,...args){const rt=m=>{const e=new Error(m);e.retry=1;return e};let r,j;
+  try{r=await fetch(API,{method:'POST',body:JSON.stringify({fn,args}),credentials:'omit',redirect:'follow'})}catch(e){e.retry=1;throw e}
+  if(!r.ok)throw rt('HTTP '+r.status);
+  try{j=await r.json()}catch(x){throw rt('Respons server tidak terbaca')}
+  if(j.error){const e=new Error(j.error);if(/lock|timeout|timed out|too many|service|try again|quota|internal|server|exceeded/i.test(j.error))e.retry=1;throw e}return j.result}
 /* penyimpanan lokal: antrean offline + cache data terakhir (aman bila browser menolak localStorage) */
 const LS={m:{},get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return k in LS.m?LS.m[k]:d}},set(k,v){LS.m[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-const QK='gia-queue-v1',CK='gia-cache-v1';
+const QK='gia-queue-v1',CK='gia-cache-v1',FK='gia-failed-v1';
 const uid=()=>Math.random().toString(16).slice(2,10);
-const isNet=e=>!navigator.onLine||/network|connection|http 0|timed? ?out|failed to fetch|offline|load failed/i.test(String(e&&e.message||e));
+const isNet=e=>!navigator.onLine||!!(e&&e.retry)||/network|connection|http 0|timed? ?out|failed to fetch|offline|load failed/i.test(String(e&&e.message||e));
 const queue=()=>LS.get(QK,[]);
 let syncing=false,flushing=false,offline=false;
 function applyOp(o){const [col,id,data]=o.args;if(!D[col])return;
@@ -860,15 +867,17 @@ async function send(fn,...args){
 async function flush(){
   if(!HAS_GS||flushing||!queue().length)return;flushing=true;const was=offline;let sent=0,net=false;
   while(true){const q=queue();if(!q.length)break;const op=q[0];
-    try{await call(op.fn,...op.args)}catch(e){if(isNet(e)){net=true;break}toast('Gagal menyimpan: '+(e&&e.message||'ditolak'))}
+    try{await call(op.fn,...op.args)}catch(e){if(isNet(e)){net=true;break}
+      let healed=false;if(op.fn==='patch'&&/tidak ditemukan/i.test(e.message||'')){const [c,id,data]=op.args,loc=(D[c]||[]).find(x=>x.id===id);if(loc){try{await call('put',c,id,{...loc,...data});healed=true}catch(e2){if(isNet(e2)){net=true;break}}}}
+      if(!healed){const fl=LS.get(FK,[]);fl.push({op,err:String(e&&e.message||e),at:Date.now()});LS.set(FK,fl);toast('Gagal menyimpan: '+(e&&e.message||'ditolak'))}}
     const q2=queue();if(q2.length&&(q2[0].id?q2[0].id===op.id:JSON.stringify(q2[0])===JSON.stringify(op)))q2.shift();LS.set(QK,q2);sent++}
   flushing=false;offline=net;renderBanner();
   if(net){setTimeout(flush,15000);return}
   if(sent&&was)toast(sent+' catatan offline sudah terkirim');clearTimeout(flush.t);flush.t=setTimeout(()=>load(true),1500)}
-function fromCache(){const c=LS.get(CK,null);if(!c||!c.D)return false;COLS.forEach(k=>D[k]=c.D[k]||[]);queue().forEach(applyOp);ready=true;return true}
+function fromCache(){const c=LS.get(CK,null);if(!c||!c.D)return false;COLS.forEach(k=>D[k]=c.D[k]||[]);LS.get(FK,[]).forEach(f=>applyOp(f.op));queue().forEach(applyOp);ready=true;return true}
 async function load(quiet){
   if(!HAS_GS||syncing)return;syncing=true;
-  try{const all=await call('getAll');COLS.forEach(c=>D[c]=all[c]||[]);LS.set(CK,{at:Date.now(),D});queue().forEach(applyOp);ready=true;offline=false;renderAll();flush()}
+  try{const all=await call('getAll');COLS.forEach(c=>D[c]=all[c]||[]);LS.set(CK,{at:Date.now(),D});LS.get(FK,[]).forEach(f=>applyOp(f.op));queue().forEach(applyOp);ready=true;offline=false;renderAll();flush()}
   catch(e){if(isNet(e))offline=true;else if(!quiet)toast('Gagal memuat: '+(e&&e.message||'cek akses Sheet'));
     if(!ready&&!fromCache()&&SEED)useSeedReadOnly();else renderAll()}
   finally{syncing=false}}
@@ -896,6 +905,7 @@ async function start(){
   setInterval(()=>{if(document.visibilityState==='visible')load(true)},90000);
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){flush();load(true)}});
   window.addEventListener('online',()=>{flush();load(true)});
+  window.addEventListener('pageshow',()=>flush());window.addEventListener('focus',()=>flush());setInterval(()=>{if(queue().length&&document.visibilityState==='visible')flush()},30000);
   window.addEventListener('offline',()=>{offline=true;renderBanner()});
 }
 
@@ -1209,8 +1219,9 @@ function renderBanner(){
   if(!ready){b.innerHTML='<div class="empty" style="margin-bottom:12px">Memuat jurnal...</div>';return}
   if(readOnly){b.innerHTML='<div class="banner" style="margin-bottom:14px"><span>Mode pratinjau. Simpan data hanya bisa lewat link Web App Apps Script, dengan akun Google yang punya akses edit ke Sheet.</span></div>';return}
   const qn=queue().length,net=offline?`<div class="netbar" role="status"><i></i><span>${offline?'Offline':'Mengirim'}${qn?' · '+qn+' catatan tersimpan di HP, belum terkirim':''}</span>${qn?'<button type="button" class="ghost sm" id="flush">Kirim</button>':''}</div>`:'';
+  const fn=LS.get(FK,[]).length,fail=fn?`<div class="netbar bad" role="alert"><i></i><span>${fn} catatan gagal tersimpan ke Sheet</span><button type="button" class="ghost sm" id="retryfail">Kirim ulang</button></div>`:'';
   const seeded=D.foods.length>0||D.stools.length>0;
-  b.innerHTML=net+(seeded||!SEED?'':'<div class="banner" style="margin-bottom:14px"><span>Jurnal masih kosong. Masukkan data awal dari catatan Gia (CSV aplikasi dan catatan Agustus sampai November, sudah digabung dan duplikatnya disatukan)?</span><button class="primary" id="imp">Impor data awal</button></div>');
+  b.innerHTML=fail+net+(seeded||!SEED?'':'<div class="banner" style="margin-bottom:14px"><span>Jurnal masih kosong. Masukkan data awal dari catatan Gia (CSV aplikasi dan catatan Agustus sampai November, sudah digabung dan duplikatnya disatukan)?</span><button class="primary" id="imp">Impor data awal</button></div>');
 }
 function lastBy(arr,key='date'){return arr.slice().sort((a,b)=>(a[key]||'').localeCompare(b[key]||'')).pop()}
 function renderSummary(){
@@ -1314,10 +1325,12 @@ function slMin(z,now){const a=hm2m(z.start);if(a==null)return 0;let b;if(z.end)b
 function durTxt(m){const h=Math.floor(m/60),n=m%60;return (h?h+' jam ':'')+(n||!h?n+' menit':'').trim()}
 function durShort(m){const h=Math.floor(m/60),n=m%60;if(!h)return n+'m';return h+'j'+(n?String(n).padStart(2,'0'):'')}
 function slDay(d,k){return D.sleeps.filter(z=>z.date===d&&z.end&&(!k||z.kind===k)).reduce((a,z)=>a+slMin(z),0)}
+function slStale(z){return !!z&&slMin(z,1)>(z.kind==='malam'?16*60:6*60)}
 function slOngoing(){return D.sleeps.filter(z=>!z.end&&z.start&&diff(z.date,todayS())<=1).sort((a,b)=>(a.date+a.start).localeCompare(b.date+b.start)).pop()}
 function slKindNow(){const h=new Date().getHours();return h>=6&&h<18?'siang':'malam'}
 function sleepNowHTML(){const z=slOngoing();
   if(readOnly)return z?`<div class="sleep-now"><img alt="" src="${fe('Sleeping face')}"><div class="tx"><b>Gia sedang tidur</b><small>sejak ${esc(z.start)}</small></div></div>`:'';
+  if(z&&slStale(z))return `<div class="sleep-now stale"><img alt="" src="${fe('Alarm clock')}"><div class="tx"><b>Tidur ${z.kind==='malam'?'malam':'siang'} belum ditutup</b><small>sejak ${esc(dow(z.date))} ${esc(fmt(z.date))} ${esc(z.start)} · isi jam bangunnya</small></div><button class="primary" type="button" data-act="edit" data-col="sleeps" data-id="${esc(z.id)}">Isi jam</button></div>`;
   if(z){const m=slMin(z,1);return `<div class="sleep-now"><img alt="" src="${fe('Sleeping face')}"><div class="tx"><b>Tidur ${z.kind==='malam'?'malam':'siang'} · ${m<1?'baru mulai':durShort(m)}</b><small>sejak ${esc(z.start)}</small></div><button class="primary" type="button" data-act="wake" data-id="${esc(z.id)}">Bangun</button></div>`}
   return `<div class="sleep-now"><img alt="" src="${fe('Crescent moon')}"><div class="tx"><b>Gia sedang bangun</b></div><button class="primary" type="button" data-act="sleep">Tidur</button></div>`}
 const AC_L={main:'Main',mandi:'Mandi',jemur:'Jemur / matahari',tummy:'Tummy time',jalan:'Jalan-jalan',lain:'Aktivitas lain'},AC_I={main:'Teddy bear',mandi:'Bathtub',jemur:'Sun',tummy:'Baby',jalan:'Baby bottle',lain:'Sparkles'};
@@ -1444,7 +1457,7 @@ function renderHome(){if(!$('last'))return;const T=todayS();
   const q=(attrs,ill,lbl,sub,on)=>`<button type="button" ${attrs}${on?' class="on"':''}><i><img alt="" src="${fe(ill)}"></i>${lbl}${sub?`<small>${esc(sub)}</small>`:''}</button>`;
   if($('qgrid'))$('qgrid').innerHTML=readOnly?'':
     q('data-quick="makan" data-focus="fo-items"','Bowl with spoon','Makan','')+
-    (z?q(`data-act="wake" data-id="${esc(z.id)}"`,'Sun','Bangun',durShort(slMin(z,1))+' tidur',1):q('data-act="sleep"','Sleeping face','Tidur',''))+
+    (z&&slStale(z)?q(`data-act="edit" data-col="sleeps" data-id="${esc(z.id)}"`,'Alarm clock','Tutup tidur','belum ada jam bangun',1):z?q(`data-act="wake" data-id="${esc(z.id)}"`,'Sun','Bangun',durShort(slMin(z,1))+' tidur',1):q('data-act="sleep"','Sleeping face','Tidur',''))+
     q('data-quick="bab" data-focus=""','Pile of poo','BAB','')+
     q('data-quick="aktivitas" data-focus=""','Teddy bear','Aktivitas','')+
     q(`data-act="wet" data-d="${T}" data-n="1"`,'Droplet','Popok basah','+1 · '+wet(T)+'x hari ini')+
@@ -1859,6 +1872,7 @@ document.addEventListener('click',async e=>{
   const g=e.target.closest('[data-go]');if(g){setTab(g.dataset.go);window.scrollTo(0,0);return}
   if(e.target.id==='imp'){importSeed();return}
   if(e.target.id==='flush'){flush();return}
+  if(e.target.id==='retryfail'){const fl=LS.get(FK,[]);LS.set(FK,[]);const q=queue();fl.forEach(f=>q.push({id:uid(),fn:f.op.fn,args:f.op.args}));LS.set(QK,q);renderBanner();flush();return}
   if(e.target.id==='doc-gd'){exportDoc(false);return}
   if(e.target.id==='doc-pdf'){exportPdf();return}
   if(e.target.id==='doc-xls'){exportSheet();return}
