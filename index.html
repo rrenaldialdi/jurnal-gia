@@ -532,6 +532,27 @@ button.sm{padding:7px 13px;font-size:12.5px}
 .vw-nav{display:flex;justify-content:space-between;gap:8px}
 .vw-nav button:disabled,#vw-cmp:disabled{opacity:.35}
 .card h2:has(.h-ico){display:flex;align-items:center;gap:10px}
+
+/* Tema Natal */
+.hero-art svg.xsl{pointer-events:none}.sn{animation:xsnow linear infinite;will-change:transform}.sn1{animation-duration:9s}.sn2{animation-duration:15s}.sn3{animation-duration:24s}
+@keyframes xsnow{to{transform:translateY(340px)}}
+.smk circle{transform-box:fill-box;transform-origin:center;animation:xsmk 5s ease-in-out infinite}.smk circle:nth-child(2){animation-delay:-1.6s}.smk circle:nth-child(3){animation-delay:-3.2s}
+@keyframes xsmk{0%{transform:translate(0,6px) scale(.6);opacity:0}30%{opacity:1}100%{transform:translate(6px,-8px) scale(1.15);opacity:0}}
+.xst{transform-box:fill-box;transform-origin:center;animation:xst 3.2s ease-in-out infinite}@keyframes xst{50%{transform:scale(1.07)}}
+@media (prefers-reduced-motion:reduce){.sn,.smk circle,.xst{animation:none}}
+body.xmas .hello b{color:#F6CF72}
+body.xmas #bnav .nhl i{color:#3A0B0B;background:linear-gradient(135deg,#FFD6CF 0%,#FF8F87 50%,#E4545A 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 6px 16px -4px rgba(255,110,100,.6)}
+body.xmas #bnav .nhl.cur i{box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 6px 16px -4px rgba(255,110,100,.6),0 0 0 2px var(--bg),0 0 0 3.5px #F6CF72}
+body.xmas #bnav .nhl span{color:#FF9D95}body.xmas #bnav .nhl.cur span,body.xmas #bnav .nhl[aria-expanded="true"] span{color:var(--ink)}
+body.xmas #bnav .nhl[aria-expanded="true"] i{background:linear-gradient(135deg,#F5F1E8,#F2DCD8)}
+body.xmas #bnav .nhl .fab-n{background:#F6CF72;color:#2A1A04}
+@media (prefers-reduced-motion:no-preference){body.xmas #bnav .nhl i::before{animation-name:haloX}}
+@keyframes haloX{0%{box-shadow:0 0 0 0 rgba(255,120,110,.5)}70%,100%{box-shadow:0 0 0 9px rgba(255,120,110,0)}}
+body.xmas .hero .sub{color:#FFE2A0;text-shadow:0 2px 10px rgba(0,0,0,.55)}
+body.xmas .age-pill{border-color:rgba(246,207,114,.45)}
+.xm-t{margin-left:auto;margin-right:10px;width:38px;height:38px;min-height:0;padding:0;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.14);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.22);color:#fff;box-shadow:none}
+.xm-t svg{width:20px;height:20px}.xm-t[aria-pressed="false"]{opacity:.7}
+.xm-t:active{transform:scale(.92)}
 </style>
 <style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
 </head>
@@ -540,7 +561,7 @@ button.sm{padding:7px 13px;font-size:12.5px}
 <div class="wrap">
   <header class="hero">
     <div class="hero-art" id="hero-art" aria-hidden="true"></div>
-    <div class="hero-top"><div class="hello">Halo, <b>Mommy &amp; Daddy!</b></div><div class="avatar"><img alt="" src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Baby/Default/Flat/baby_flat_default.svg"></div></div>
+    <div class="hero-top"><div class="hello">Halo, <b>Mommy &amp; Daddy!</b></div><button type="button" class="xm-t" id="xm-t" hidden aria-pressed="true" aria-label="Tema Natal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9.5 3.5L12 6l2.5-2.5M9.5 20.5L12 18l2.5 2.5M4 10.4l3.4.9-.9 3.4M20 13.6l-3.4-.9.9-3.4M4 13.6l3.4-.9-.9-3.4M20 10.4l-3.4.9.9 3.4"/></svg></button><div class="avatar"><img alt="" src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Baby/Default/Flat/baby_flat_default.svg"></div></div>
     <div class="hero-txt"><h1>Si Kecil Gia</h1><p class="sub" id="greet">selamat datang</p><span class="age-pill" id="age"></span></div>
   </header>
   <div id="subnav" hidden><div class="seg" id="seg" role="tablist"></div></div>
@@ -1124,7 +1145,7 @@ const foodIcon=f=>iconFor((f.tags||[]).join(' ')||f.items);
 const TINT={pagi:'#3A2E1C',siang:'#1D3A30',sore:'#2E2444',malam:'#1C2B44',snack:'#3A2222'};
 const PAL={forest:['#2F6B4E','#86B56B','#D6E07A','#1D4433','#FCE38A'],dusk:['#3E2C70','#8762D1','#EE9BBE','#251A48','#FFD88A'],ocean:['#1F5390','#3F92E0','#A6DAF8','#163B68','#FFE58F'],sunset:['#8E3E1F','#F08B3D','#FAD06F','#5A2513','#FFF3BF']};
 let sceneN=0;
-function scene(p,pre='s'){const c=PAL[p],i=++sceneN,sx=30+(i*47)%120,id=pre+i;
+function scene(p,pre='s'){if(typeof XM!=='undefined'&&XM.on)return sceneX(p,pre);const c=PAL[p],i=++sceneN,sx=30+(i*47)%120,id=pre+i;
   return `<svg class="bg" viewBox="0 0 200 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="k${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c[2]}"/><stop offset=".75" stop-color="${c[1]}"/></linearGradient><linearGradient id="d${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></linearGradient></defs>
   <rect width="200" height="260" fill="url(#k${id})"/><circle cx="${sx}" cy="58" r="24" fill="${c[4]}" opacity=".95"/><circle cx="${sx}" cy="58" r="36" fill="${c[4]}" opacity=".18"/>
   <g fill="#fff" opacity=".75"><ellipse cx="${(sx+90)%190}" cy="40" rx="20" ry="7"/><ellipse cx="${(sx+100)%190}" cy="34" rx="11" ry="7"/></g>
@@ -1156,10 +1177,140 @@ const GIA_FLOW='<g fill="#fff" opacity=".92"><circle cx="38" cy="93" r="3"/><cir
 function giaSVG(){return `<svg viewBox="-8 2 116 108" aria-hidden="true"><path d="M44 80h12v6H44z" fill="#EDBE9F"/><path d="M24 101C27 88 37 84 50 84S73 88 76 101Z" fill="#1F4FA8"/>${GIA_FLOW}<path d="M37 85q2 3 4 0M59 85q2 3 4 0" stroke="#fff" stroke-width="1.4" fill="none"/>${GIA_HEAD}</svg>`}
 function giaFull(){return `<g transform="translate(220 184) scale(.6)"><path d="M43 118L41 140M57 118L59 140" stroke="#F5CDB0" stroke-width="8" stroke-linecap="round"/><ellipse cx="40" cy="143" rx="6" ry="4" fill="#F2E6D8"/><ellipse cx="60" cy="143" rx="6" ry="4" fill="#F2E6D8"/><path d="M38 84L62 84L76 121L24 121Z" fill="#1F4FA8"/><g fill="#fff" opacity=".92"><circle cx="40" cy="100" r="3.4"/><circle cx="58" cy="96" r="2.6"/><circle cx="50" cy="112" r="3"/><circle cx="64" cy="114" r="2.4"/><circle cx="33" cy="115" r="2.2"/></g><path d="M40 88L31 100M60 88L69 100" stroke="#F5CDB0" stroke-width="7" stroke-linecap="round"/><circle cx="31" cy="101" r="4.5" fill="#F5CDB0"/><circle cx="69" cy="101" r="4.5" fill="#F5CDB0"/>${GIA_HEAD}</g>`}
 const GIA_URI='data:image/svg+xml;utf8,'+encodeURIComponent(giaSVG().replace('<svg ','<svg xmlns="http:\/\/www.w3.org/2000/svg" '));
-(function(){const av=document.querySelector('.hero .avatar');if(av)av.innerHTML=giaSVG()})();
+const XM=(()=>{const d=new Date(),m=d.getMonth(),dd=d.getDate(),season=m===11||(m===0&&dd<=6);let o=null;try{o=localStorage.getItem('gia-xmas')}catch(e){}return{season,on:season&&o!=='off',d}})();
+if(XM.on)document.body.classList.add('xmas');
+// ===== Tema Natal (1 Des – 6 Jan) =====
+const XP={
+ pagi:{sky:['#F4A99B','#FBD9C0','#DCE9F6'],orb:'#FFF0C9',far:'#C7B3CF',farSnow:'#FBF1F2',pine:'#7F93AE',forest:['#2B5B57','#21494A'],snow:['#FFF8F6','#EADFE8','#CFC7DD'],tree:['#14533C','#22774F','#2F9160'],warm:.55,lights:.75},
+ siang:{sky:['#4C9BE8','#9DD0F8','#E3F2FF'],orb:'#FFF4B8',far:'#9DBAE0',farSnow:'#F4F9FF',pine:'#5F86AD',forest:['#2A6355','#1F4F48'],snow:['#FFFFFF','#E6EEF8','#C9D7EA'],tree:['#14583F','#237D52','#31985F'],warm:.35,lights:.6},
+ sore:{sky:['#3A2A68','#A9628F','#F4A469'],orb:'#FFD9A0',far:'#7C5D93',farSnow:'#E9CFE0',pine:'#5A4677',forest:['#2E3550','#232842'],snow:['#F6DDE4','#D8BBD0','#AE93BD'],tree:['#103F33','#1A5E46','#277753'],warm:.85,lights:.95},
+ malam:{sky:['#060B22','#13204F','#2A3B7A'],orb:'#FFF3C4',far:'#33447A',farSnow:'#9FB0DA',pine:'#1D2A55',forest:['#14243F','#0E1A31'],snow:['#C3D0EE','#97A8D3','#6E80B5'],tree:['#0B3328','#12503B','#1C6A4B'],warm:1,lights:1}};
+const XB=['#FF5A63','#FFD54F','#5CC8FF','#8CF5A4','#FF9AD5'];
+function xTier(cx,top,bot,hw,n){const L=cx-hw,R=cx+hw,w=hw*2/n;let d=`M${cx} ${top}C${cx+hw*.35} ${top+(bot-top)*.45} ${R-hw*.12} ${bot-6} ${R} ${bot}`;
+  for(let i=0;i<n;i++){const x1=R-w*(i+1);d+=`Q${(R-w*i-w/2).toFixed(1)} ${bot+7} ${x1.toFixed(1)} ${bot}`}
+  return d+`C${L+hw*.12} ${bot-6} ${cx-hw*.35} ${top+(bot-top)*.45} ${cx} ${top}Z`}
+function xScal(cx,bot,hw,n,dy){const R=cx+hw,w=hw*2/n;let d=`M${R} ${bot+dy}`;for(let i=0;i<n;i++)d+=`Q${(R-w*i-w/2).toFixed(1)} ${bot+7+dy} ${(R-w*(i+1)).toFixed(1)} ${bot+dy}`;return d}
+function xQ(p0,p1,p2,t){const u=1-t;return[u*u*p0[0]+2*u*t*p1[0]+t*t*p2[0],u*u*p0[1]+2*u*t*p1[1]+t*t*p2[1]]}
+function xFlakes(cls,n,rmin,rmax,op,seed){let s='',r=seed;const rnd=()=>(r=(r*9301+49297)%233280)/233280;
+  for(let i=0;i<n;i++){const x=(rnd()*400).toFixed(1),y=(rnd()*340).toFixed(1),rr=(rmin+rnd()*(rmax-rmin)).toFixed(2);s+=`<circle cx="${x}" cy="${y}" r="${rr}"/><circle cx="${x}" cy="${(y-340).toFixed(1)}" r="${rr}"/>`}
+  return `<g class="${cls}" fill="#fff" opacity="${op}">${s}</g>`}
+function giaXmas(){return `<g transform="translate(214 180) scale(.64)">
+ <path d="M43 118L41 140M57 118L59 140" stroke="#F5CDB0" stroke-width="8" stroke-linecap="round"/>
+ <path d="M34 139h13v6a3 3 0 0 1-3 3h-9a4 4 0 0 1-4-4z" fill="#2B1A17"/><path d="M53 139h13v5a4 4 0 0 1-4 4h-6a3 3 0 0 1-3-3z" fill="#2B1A17"/>
+ <path d="M38 84L62 84L77 121L23 121Z" fill="#D7263D"/><path d="M38 84L50 84L44 121L23 121Z" fill="#B71C31" opacity=".55"/>
+ <path d="M21 119Q50 128 79 119L80 125Q50 134 20 125Z" fill="#FFFFFF"/><g fill="#E7EEF7"><circle cx="28" cy="125" r="2"/><circle cx="44" cy="128" r="2"/><circle cx="62" cy="128" r="2"/><circle cx="74" cy="124" r="1.8"/></g>
+ <path d="M47 86v30" stroke="#FFFFFF" stroke-width="3" stroke-dasharray=".1 9" stroke-linecap="round"/>
+ <path d="M37 84Q50 92 63 84L61 90Q50 96 39 90Z" fill="#FFFFFF"/>
+ <path d="M40 88L31 100M60 88L69 100" stroke="#D7263D" stroke-width="7.5" stroke-linecap="round"/>
+ <circle cx="31" cy="101" r="4.5" fill="#F5CDB0"/><circle cx="69" cy="101" r="4.5" fill="#F5CDB0"/>
+ <g transform="translate(70 76) rotate(10)"><path d="M0 34V6a6 6 0 0 1 12 0" stroke="#FFFFFF" stroke-width="4.2" fill="none" stroke-linecap="round"/><path d="M0 34V6a6 6 0 0 1 12 0" stroke="#E5323F" stroke-width="4.2" fill="none" stroke-linecap="round" stroke-dasharray="3.2 3.2"/></g>
+ <circle cx="69" cy="101" r="4.5" fill="#F5CDB0"/>
+ ${GIA_HEAD}
+ <path d="M26 33C30 10 54 -2 76 6C86 10 92 20 94 30" fill="#D7263D"/><path d="M26 33C30 10 54 -2 76 6C68 6 60 12 56 20Q44 24 26 33Z" fill="#B71C31" opacity=".5"/>
+ <path d="M22 32Q50 20 78 32Q80 39 76 41Q50 31 24 41Q20 38 22 32Z" fill="#FFFFFF"/><path d="M26 39Q50 30 74 39" stroke="#DCE4EF" stroke-width="1.4" fill="none"/>
+ <circle cx="95" cy="33" r="7" fill="#FFFFFF"/><circle cx="93" cy="31" r="2.4" fill="#fff" opacity=".9"/><circle cx="97" cy="36" r="2" fill="#DCE4EF"/>
+</g>`}
+function giaHat(){return `<path d="M27 30C31 9 54 -1 74 6C83 9 89 18 91 27" fill="#D7263D"/><path d="M23 30Q50 18 77 30Q79 37 75 39Q50 29 25 39Q21 36 23 30Z" fill="#fff"/><circle cx="92" cy="29" r="6.5" fill="#fff"/>`}
+function heroXmas(p){const c=XP[p],n=p==='malam',dk=p==='malam'||p==='sore';
+ let s=`<svg viewBox="0 0 400 340" preserveAspectRatio="xMidYMid slice"><defs>
+ <linearGradient id="xsky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c.sky[0]}"/><stop offset=".55" stop-color="${c.sky[1]}"/><stop offset="1" stop-color="${c.sky[2]}"/></linearGradient>
+ <radialGradient id="xorb"><stop offset="0" stop-color="${c.orb}" stop-opacity=".6"/><stop offset="1" stop-color="${c.orb}" stop-opacity="0"/></radialGradient>
+ <linearGradient id="xaur" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3CF0C0" stop-opacity="0"/><stop offset=".35" stop-color="#3CF0C0" stop-opacity=".55"/><stop offset=".7" stop-color="#8A7BFF" stop-opacity=".45"/><stop offset="1" stop-color="#8A7BFF" stop-opacity="0"/></linearGradient>
+ <linearGradient id="xtree" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="${c.tree[0]}"/><stop offset=".55" stop-color="${c.tree[2]}"/><stop offset="1" stop-color="${c.tree[1]}"/></linearGradient>
+ <linearGradient id="xsnow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c.snow[0]}"/><stop offset="1" stop-color="${c.snow[1]}"/></linearGradient>
+ <linearGradient id="xsnow2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c.snow[1]}"/><stop offset="1" stop-color="${c.snow[2]}"/></linearGradient>
+ <linearGradient id="xroof" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFFFF"/><stop offset="1" stop-color="${c.snow[1]}"/></linearGradient>
+ <radialGradient id="xwarm"><stop offset="0" stop-color="#FFC56B" stop-opacity=".75"/><stop offset="1" stop-color="#FFB04A" stop-opacity="0"/></radialGradient>
+ <radialGradient id="xstar" cx=".5" cy=".45"><stop offset="0" stop-color="#FFF6C8"/><stop offset=".6" stop-color="#FFD24A"/><stop offset="1" stop-color="#E9A31E"/></radialGradient>
+ <radialGradient id="xorn" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".25" stop-color="#fff" stop-opacity="0"/></radialGradient>
+ ${XB.map((col,k)=>`<radialGradient id="xg${k}"><stop offset="0" stop-color="${col}" stop-opacity=".75"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></radialGradient>`).join('')}
+ <filter id="xblur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.2"/></filter>
+ <filter id="xblur8" x="-30%" y="-80%" width="160%" height="260%"><feGaussianBlur stdDeviation="7"/></filter>
+ <linearGradient id="xfade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#141416" stop-opacity="0"/><stop offset=".55" stop-color="#141416" stop-opacity=".55"/><stop offset="1" stop-color="#141416" stop-opacity=".98"/></linearGradient>
+ <radialGradient id="xside" cx="70" cy="250" r="190" gradientUnits="userSpaceOnUse" gradientTransform="translate(70 250) scale(1 .62) translate(-70 -250)"><stop offset="0" stop-color="#0B0D18" stop-opacity="${dk?.4:.5}"/><stop offset=".6" stop-color="#0B0D18" stop-opacity="${dk?.18:.22}"/><stop offset="1" stop-color="#0B0D18" stop-opacity="0"/></radialGradient>
+ </defs><rect width="400" height="340" fill="url(#xsky)"/>`;
+ // langit
+ if(n){s+=`<path d="M-20 92C60 40 140 70 210 46S340 8 430 30L430 64C340 44 280 80 210 84S70 98 -20 128Z" fill="url(#xaur)" filter="url(#xblur8)" opacity=".75"/>`;
+   [[22,24],[62,70],[118,22],[168,58],[150,112],[30,110],[196,18],[300,124],[384,96],[280,24],[90,138],[214,128],[365,148],[248,150],[8,64],[132,84]].forEach(([x,y],i)=>s+=`<circle class="tw" style="animation-delay:${(i*.41).toFixed(2)}s" cx="${x}" cy="${y}" r="${i%4?1:1.7}" fill="#fff"/>`);
+   s+=`<circle cx="252" cy="92" r="60" fill="url(#xorb)"/><mask id="xmoon"><rect width="400" height="340" fill="#fff"/><circle cx="262" cy="85" r="19" fill="#000"/></mask><circle cx="252" cy="92" r="21" fill="${c.orb}" mask="url(#xmoon)"/>`}
+ else{const oy=p==='siang'?70:p==='pagi'?118:126;s+=`<circle cx="252" cy="${oy}" r="70" fill="url(#xorb)"/><circle cx="252" cy="${oy}" r="24" fill="${c.orb}" opacity=".96"/>`;
+   s+=`<g fill="#fff" opacity="${p==='sore'?.35:.8}"><path d="M150 72a12 12 0 0 1 22-6a9 9 0 0 1 16 4a7 7 0 0 1 2 14h-38a7 7 0 0 1-2-12z"/><path d="M302 132a8 8 0 0 1 15-4a6 6 0 0 1 11 3a5 5 0 0 1 1 9h-26a5 5 0 0 1-1-8z" opacity=".8"/></g>`}
+ // gunung jauh
+ const PK=[[-10,196],[34,150],[58,168],[96,128],[132,162],[160,146],[206,184],[250,140],[286,166],[318,136],[360,170],[410,150]];
+ s+=`<path d="M${PK.map(q=>q.join(' ')).join('L')}V230H-10Z" fill="${c.far}"/>`;
+ let cap='';PK.forEach(([x,y],i)=>{if(i===0||i===PK.length-1)return;const a=PK[i-1],b=PK[i+1];if(y>a[1]||y>b[1])return;const f=.34,lx=x+(a[0]-x)*f,ly=y+(a[1]-y)*f,rx=x+(b[0]-x)*f,ry=y+(b[1]-y)*f;
+   cap+=`M${x} ${y}L${rx.toFixed(1)} ${ry.toFixed(1)}L${(x+(rx-x)*.55).toFixed(1)} ${(ry-3).toFixed(1)}L${(x+(rx-x)*.25).toFixed(1)} ${(ry+2).toFixed(1)}L${x} ${(ry-2).toFixed(1)}L${(x+(lx-x)*.4).toFixed(1)} ${(ly+1).toFixed(1)}L${(x+(lx-x)*.7).toFixed(1)} ${(ly-3).toFixed(1)}L${lx.toFixed(1)} ${ly.toFixed(1)}Z`});
+ s+=`<path d="${cap}" fill="${c.farSnow}" opacity=".92"/>`;
+ // barisan pinus jauh
+ let pf='';for(let x=-6;x<410;x+=11){const h=12+((x*37)%9),b=198+((x*13)%5);pf+=`M${x} ${b}l5 -${h}l5 ${h}z`}
+ s+=`<path d="${pf}" fill="${c.pine}"/><path d="M-10 196Q90 186 200 194T410 190V240H-10Z" fill="url(#xsnow2)"/>`;
+ // rumah kecil
+ const wo=c.warm;
+ s+=`<g transform="translate(38 112)">
+  <ellipse cx="46" cy="78" rx="62" ry="10" fill="${c.snow[2]}" opacity=".7"/>
+  <rect x="60" y="6" width="11" height="26" fill="#6A3C2C"/><rect x="58" y="2" width="15" height="7" rx="2" fill="#FFFFFF"/>
+  <g class="smk" fill="#fff" opacity=".45" filter="url(#xblur)"><circle cx="66" cy="-4" r="3.6"/><circle cx="70" cy="-13" r="4.6"/><circle cx="67" cy="-24" r="5.6"/></g>
+  <path d="M6 42H86V80H6Z" fill="#8A4B36"/><path d="M6 42H86V80H6Z" fill="#000" opacity="${dk?.25:.05}"/>
+  <g stroke="#6E3A29" stroke-width=".8" opacity=".6"><path d="M6 52H86M6 62H86M6 72H86"/></g>
+  <rect x="38" y="56" width="16" height="24" rx="2" fill="#4A2A1F"/><circle cx="46" cy="52" r="6.5" fill="none" stroke="#1F6A45" stroke-width="3.4"/><circle cx="46" cy="58" r="1.6" fill="#E5323F"/>
+  <circle cx="22" cy="60" r="18" fill="url(#xwarm)" opacity="${wo}"/><circle cx="70" cy="60" r="18" fill="url(#xwarm)" opacity="${wo}"/>
+  <rect x="14" y="52" width="16" height="15" rx="1.5" fill="#FFCF73"/><rect x="62" y="52" width="16" height="15" rx="1.5" fill="#FFCF73"/>
+  <path d="M22 52v15M14 59.5h16M70 52v15M62 59.5h16" stroke="#7A4030" stroke-width="1.6"/>
+  <path d="M-2 46L46 14L94 46Z" fill="#6A2F2A"/>
+  <path d="M-6 47C-4 40 4 36 10 34L46 10L84 34C90 36 98 40 98 47C92 50 86 46 80 48C74 51 68 46 62 49C56 51 50 47 44 50C38 52 32 47 26 50C20 52 14 47 8 50C2 52 -4 50 -6 47Z" fill="url(#xroof)"/>
+  <path d="M-4 48C14 52 30 46 46 50S80 46 96 48" stroke="${c.snow[2]}" stroke-width="1" fill="none" opacity=".7"/>
+  ${[0,1,2,3,4,5,6,7,8].map(i=>{const x=-1+i*11.6,y=51.5+(i%2?1.8:0);return `<circle class="tw" style="animation-delay:${(i*.3).toFixed(1)}s" cx="${x.toFixed(1)}" cy="${y}" r="1.7" fill="${XB[i%5]}"/>`}).join('')}
+  <path d="M0 80h92" stroke="${c.snow[0]}" stroke-width="5" stroke-linecap="round"/>
+ </g>`;
+ // hutan pinus gelap di kiri (latar teks)
+ let fp='',fs='';[[-8,262,46,26],[18,262,64,30],[52,264,40,22],[78,262,58,28],[112,264,46,24],[140,262,62,30],[176,264,40,22],[200,266,30,17]].forEach(([x,b,h,w])=>{const t=b-h;fp+=`M${x+w/2} ${t}L${x+w*.82} ${t+h*.38}L${x+w*.68} ${t+h*.38}L${x+w} ${t+h*.72}L${x+w*.76} ${t+h*.72}L${x+w*1.06} ${b}H${x-w*.06}L${x+w*.24} ${t+h*.72}H${x}L${x+w*.32} ${t+h*.38}H${x+w*.18}Z`;
+  fs+=`M${x+w/2} ${t}L${x+w*.64} ${t+h*.2}Q${x+w*.57} ${t+h*.16} ${x+w*.5} ${t+h*.21}Q${x+w*.43} ${t+h*.16} ${x+w*.36} ${t+h*.2}ZM${x+w*.68} ${t+h*.38}L${x+w*.78} ${t+h*.41}L${x+w*.7} ${t+h*.42}ZM${x+w*.32} ${t+h*.38}L${x+w*.22} ${t+h*.41}L${x+w*.3} ${t+h*.42}ZM${x+w*.76} ${t+h*.72}L${x+w*.9} ${t+h*.76}L${x+w*.78} ${t+h*.77}ZM${x+w*.24} ${t+h*.72}L${x+w*.1} ${t+h*.76}L${x+w*.22} ${t+h*.77}Z`});
+ s+=`<path d="${fp}" fill="${c.forest[0]}"/><path d="${fs}" fill="${c.snow[0]}" opacity=".9"/>`;
+ // salju tengah kanan
+ s+=`<path d="M-10 252Q90 240 190 250Q260 226 330 236T410 232V340H-10Z" fill="url(#xsnow)"/>`;
+ // cahaya hangat di bawah pohon
+ s+=`<ellipse cx="330" cy="262" rx="78" ry="22" fill="url(#xwarm)" opacity="${.35+.5*c.lights}"/>`;
+ // pohon natal
+ const cx=330;s+=`<rect x="${cx-6}" y="244" width="12" height="18" rx="2" fill="#5A3322"/>`;
+ const T=[[150,250,60,7],[124,214,47,6],[106,180,35,5],[96,148,23,4]];
+ T.forEach(([t,b,hw,k],i)=>{s+=`<path d="${xTier(cx,t,b,hw,k)}" fill="url(#xtree)"/><path d="${xScal(cx,b,hw,k,-2.6)}" stroke="${c.snow[0]}" stroke-width="3.8" fill="none" stroke-linecap="round" opacity=".95"/>`;
+  if(i>0){const nb=b;s+=`<path d="${xScal(cx,nb,hw,k,3.5)}" stroke="#000" stroke-width="5" fill="none" opacity=".18" filter="url(#xblur)"/>`}});
+ // garland & lampu
+ const G=[[[cx-52,204],[cx+6,236],[cx+56,214]],[[cx-40,170],[cx+2,196],[cx+42,178]],[[cx-30,140],[cx,160],[cx+30,146]],[[cx-18,120],[cx+4,132],[cx+16,124]]];
+ let li=0;G.forEach(([a,m,b])=>{s+=`<path d="M${a[0]} ${a[1]}Q${m[0]} ${m[1]+(m[1]-a[1])*.4} ${b[0]} ${b[1]}" stroke="#F6C453" stroke-width="1.6" fill="none" stroke-dasharray="1 2.6" stroke-linecap="round" opacity=".95"/>`;
+  const mm=[m[0],m[1]+(m[1]-a[1])*.4];for(let t=.08;t<1;t+=.15){const [x,y]=xQ(a,mm,b,t),col=XB[li%5];s+=`<g class="tw" style="animation-delay:${((li*.53)%3).toFixed(2)}s"><circle cx="${x.toFixed(1)}" cy="${(y+1).toFixed(1)}" r="5.5" fill="url(#xg${li%5})" opacity="${c.lights}"/><circle cx="${x.toFixed(1)}" cy="${(y+1).toFixed(1)}" r="1.9" fill="${col}"/></g>`;li++}});
+ // ornamen
+ [[cx-30,226,5.2,'#E5323F'],[cx+24,232,5.4,'#F4C04E'],[cx-8,244,4.6,'#4C8FE8'],[cx+44,240,4.4,'#E5323F'],[cx-44,242,4.2,'#F4C04E'],[cx+18,194,4.4,'#E5323F'],[cx-22,190,4.4,'#4C8FE8'],[cx+4,206,4,'#F4C04E'],[cx-12,160,3.8,'#E5323F'],[cx+16,164,3.8,'#F4C04E'],[cx+2,140,3.4,'#4C8FE8']].forEach(([x,y,r,col])=>
+  s+=`<path d="M${x} ${y-r}v-2.4" stroke="#E9D9A6" stroke-width=".9"/><circle cx="${x}" cy="${y}" r="${r}" fill="${col}"/><circle cx="${x}" cy="${y}" r="${r}" fill="url(#xorn)"/><path d="M${x-r} ${y}a${r} ${r*.35} 0 0 0 ${2*r} 0" stroke="#fff" stroke-width=".7" fill="none" opacity=".35"/>`);
+ // bintang
+ s+=`<g class="xst"><circle cx="${cx}" cy="94" r="20" fill="#FFD24A" opacity="${.3+.35*c.lights}" filter="url(#xblur8)"/><path d="M${cx} 80l4.1 8.6 9.4 1.2-6.9 6.5 1.8 9.3-8.4-4.6-8.4 4.6 1.8-9.3-6.9-6.5 9.4-1.2z" fill="url(#xstar)" stroke="#E9A31E" stroke-width=".6" stroke-linejoin="round"/><path d="M${cx} 84l2 5" stroke="#fff" stroke-width="1.2" stroke-linecap="round" opacity=".8"/></g>`;
+ // kado
+ const box=(x,y,w,h,f,f2,rb)=>`<g><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="1.6" fill="${f}"/><rect x="${x}" y="${y}" width="${w*.42}" height="${h}" fill="#000" opacity=".12"/><rect x="${x-1.5}" y="${y-4}" width="${w+3}" height="6" rx="1.4" fill="${f2}"/><rect x="${x+w/2-2.2}" y="${y-4}" width="4.4" height="${h+4}" fill="${rb}"/><path d="M${x+w/2} ${y-4}c-9 -9 -15 -1 -6 1zM${x+w/2} ${y-4}c9 -9 15 -1 6 1z" fill="${rb}"/><circle cx="${x+w/2}" cy="${y-4}" r="2" fill="${rb}"/></g>`;
+ s+=box(276,244,24,22,'#E5323F','#F04A55','#F6D16B')+box(352,240,30,26,'#2E8F86','#38A79C','#FFFFFF')+box(300,254,18,14,'#F4C04E','#F7CF6E','#D7263D')+box(336,256,18,13,'#7E63D8','#9178E6','#F6D16B');
+ // salju depan
+ s+=`<path d="M-10 276Q90 268 180 270Q240 258 300 266T410 262V340H-10Z" fill="url(#xsnow)"/><path d="M190 269Q240 258 300 266T410 262" stroke="#fff" stroke-width="1.2" fill="none" opacity=".7"/>`;
+ [[214,282],[262,276],[318,280],[372,272],[392,290],[236,300]].forEach(([x,y],i)=>s+=`<path class="tw" style="animation-delay:${i*.6}s" d="M${x} ${y-3}v6M${x-3} ${y}h6" stroke="#fff" stroke-width="1" stroke-linecap="round"/>`);
+ // Gia
+ s+=`<ellipse cx="246" cy="275" rx="20" ry="4" fill="#000" opacity=".16"/>`+giaXmas();
+ return s+`<rect width="400" height="340" fill="url(#xside)"/><rect y="176" width="400" height="164" fill="url(#xfade)"/></svg><svg class="xsl" viewBox="0 0 400 340" preserveAspectRatio="xMidYMid slice">`+xFlakes('sn sn3',30,.6,1.1,.5,7)+xFlakes('sn sn2',22,1.1,1.8,.7,19)+xFlakes('sn sn1',12,1.8,2.7,.85,31)+`</svg>`}
+
+const WPAL={forest:['#2C5A57','#7FA6B4','#D3E6EC','#1D3D41','#FFF1C4'],dusk:['#46377A','#8B76C8','#DCCBF0','#2A2052','#FFE3A8'],ocean:['#2C5B92','#6EA4DC','#CDE7FA','#1B3C68','#FFF2B8'],sunset:['#86473A','#E2986C','#F8DAB6','#592C22','#FFF3C9']};
+function sceneX(p,pre){const c=WPAL[p],i=++sceneN,sx=30+(i*47)%120,id=pre+i;let fl='';for(let k=0;k<14;k++){const x=(k*53+i*29)%200,y=(k*37+i*11)%150;fl+=`<circle cx="${x}" cy="${y}" r="${k%3?.9:1.5}"/>`}
+  return `<svg class="bg" viewBox="0 0 200 260" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="k${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c[2]}"/><stop offset=".75" stop-color="${c[1]}"/></linearGradient><linearGradient id="d${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".55"/></linearGradient></defs>
+  <rect width="200" height="260" fill="url(#k${id})"/><circle cx="${sx}" cy="58" r="22" fill="${c[4]}" opacity=".95"/><circle cx="${sx}" cy="58" r="34" fill="${c[4]}" opacity=".18"/>
+  <path d="M0 150 Q45 108 98 138 T200 120 V260 H0Z" fill="${c[0]}" opacity=".5"/><path d="M0 150 Q45 108 98 138 T200 120" stroke="#fff" stroke-width="3" fill="none" opacity=".55"/>
+  <path d="M0 186 Q58 148 118 176 T200 166 V260 H0Z" fill="${c[0]}"/><path d="M0 186 Q58 148 118 176 T200 166" stroke="#fff" stroke-width="4" fill="none" opacity=".8"/>
+  <g fill="${c[3]}"><path d="M157 140l7 12h-4l8 13h-5l9 15h-30l9-15h-5l8-13h-4z"/><path d="M177 152l6 10h-3l7 11h-4l7 12h-26l7-12h-4l7-11h-3z"/><path d="M30 166l6 10h-3l7 11h-4l6 12h-24l6-12h-4l7-11h-3z"/></g>
+  <g fill="#fff" opacity=".85"><path d="M157 140l4 7q-4-2-8 0z"/><path d="M177 152l3.6 6q-3.6-2-7.2 0z"/><path d="M30 166l3.6 6q-3.6-2-7.2 0z"/></g>
+  <path d="M0 222 Q70 196 138 214 T200 208 V260 H0Z" fill="${c[3]}"/><path d="M0 222 Q70 196 138 214 T200 208" stroke="#fff" stroke-width="3" fill="none" opacity=".45"/>
+  <g fill="#fff" opacity=".8">${fl}</g>
+  <rect y="120" width="200" height="140" fill="url(#d${id})"/></svg>`}
+(function(){const b=document.getElementById('xm-t');if(!b||!XM.season)return;b.hidden=false;b.setAttribute('aria-pressed',String(XM.on));b.setAttribute('aria-label',XM.on?'Matikan tema Natal':'Nyalakan tema Natal');
+  b.addEventListener('click',()=>{try{localStorage.setItem('gia-xmas',XM.on?'off':'on')}catch(e){}location.reload()})})();
+(function(){const av=document.querySelector('.hero .avatar');if(av)av.innerHTML=XM.on?giaSVG().replace('</svg>',giaHat()+'</svg>').replace('viewBox="-8 2 116 108"','viewBox="-8 -4 116 114"'):giaSVG()})();
 let heroP='';
 function paintHero(){const h=new Date().getHours();const p=h>=5&&h<10?'pagi':h>=10&&h<15?'siang':h>=15&&h<18?'sore':'malam';
-  const g=document.getElementById('greet');if(g)g.textContent='selamat '+p;if(p===heroP)return;heroP=p;const a=document.getElementById('hero-art');if(a)a.innerHTML=heroArt(p)}
+  const g=document.getElementById('greet');if(g){const md=(new Date().getMonth()+1)*100+new Date().getDate();g.textContent='selamat '+p+(XM.on&&(md===1224||md===1225)?' · selamat Natal':XM.on&&(md===1231||md===101)?' · selamat tahun baru':'')}if(p===heroP)return;heroP=p;const a=document.getElementById('hero-art');if(a)a.innerHTML=XM.on?heroXmas(p):heroArt(p)}
 const HEADS={cairan:['susu, ASI dan air','Cairan','ocean',['Baby bottle','Droplet','Glass of milk']],suplemen:['','Suplemen','sunset',['Pill','Baby bottle','Sun']],grafik:['','Grafik','ocean',['Bar chart','Chart increasing','Calendar']],aktivitas:['main, mandi, jemur','Aktivitas','forest',['Teddy bear','Bathtub','Sun']],tidur:['tidur siang dan malam','Tidur','dusk',['Sleeping face','Crescent moon','Teddy bear']],makan:['apa yang Gia makan','Makan','sunset',['Bowl with spoon','Carrot','Fish']],keluhan:['','Kondisi','dusk',['Lotion bottle','Crescent moon','Adhesive bandage']],bab:['pup dan popok basah','BAB','ocean',['Pile of poo','Droplet','Roll of paper']],tumbuh:['berat dan panjang badan','Tumbuh Kembang','forest',['Balance scale','Straight ruler','Seedling']],pola:['benang merah dari catatan','Pola','dusk',['Magnifying glass tilted left','Light bulb','Bar chart']],dokter:['bawa ini saat kontrol','Untuk dokter','ocean',['Stethoscope','Pill','Clipboard']]};
 Object.entries(HEADS).forEach(([k,[a,b,p,ic]])=>{const s=document.getElementById('p-'+k);if(s&&!s.querySelector('.sec-hero'))s.insertAdjacentHTML('afterbegin',`<div class="sec-hero">${scene(p,'h')}<div class="sec-ill">${ic.map(n=>`<img alt="" src="${fe(n)}">`).join('')}</div><div class="sec-txt"><h2>${b}</h2></div></div>`)});
 const H2I={'Catat cairan':'Baby bottle','Riwayat cairan':'Spiral notepad','Catat suplemen':'Pill','Riwayat suplemen':'Spiral notepad','Catat aktivitas':'Teddy bear','Riwayat aktivitas':'Spiral notepad','Catat tidur':'Sleeping face','7 hari terakhir':'Bar chart','Riwayat tidur':'Spiral notepad','14 hari terakhir':'Calendar','Grafik 60 hari':'Chart increasing','Popok basah':'Droplet','Riwayat BAB':'Spiral notepad','Berat badan':'Balance scale','Panjang badan':'Straight ruler','Bahan makanan dan kejadian merah-merah':'Magnifying glass tilted left','Bahan baru, urut pertama dicoba':'Seedling','Ringkasan untuk dokter':'Clipboard','Pertanyaan untuk dokter':'Light bulb','Obat dan suplemen':'Pill','Riwayat kesehatan':'Spiral notepad','Catat makan':'Bowl with spoon','Catat keluhan':'Lotion bottle','Catat BAB':'Pile of poo','Catat tumbuh kembang':'Balance scale','Foto kulit':'Camera with flash'};
