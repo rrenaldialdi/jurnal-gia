@@ -130,7 +130,9 @@ fieldset legend{text-transform:uppercase;letter-spacing:.1em;font-size:10.5px}
 .alert{padding:12px 14px;border-radius:var(--r-md);background:var(--surface);display:flex;gap:12px;align-items:center;font-size:13.5px;line-height:1.45}
 #sleep-now-r{display:none}
 .edit-only{display:none!important}#edm-body .edit-only:not([hidden]){display:flex!important}
-#edm-foot{padding-top:14px;margin-top:14px;border-top:1px solid var(--line)}#edm-foot:empty{display:none}#edm-foot button{width:100%}
+#edm-foot{padding-top:6px;margin-top:6px;border-top:0}#edm-foot:empty{display:none}#edm-foot button{width:100%;min-height:48px}
+#edm-body>form button[type=submit]{width:100%;min-height:52px;margin-top:6px}
+.sl-pend{color:var(--warn)}
 .entry:has([data-ed]),tr:has([data-ed]){cursor:pointer}.entry .act:has(> i[hidden]:only-child){display:none}.entry:has([data-ed]):active{background:var(--surface3)}
 .edit-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:-4px 0 12px;padding:8px 8px 8px 14px;border-radius:var(--r-sm);background:var(--accent-soft);color:#DCE7FF;font-size:13.5px;font-weight:700}
 .edit-bar button{padding:6px 14px}
@@ -863,7 +865,7 @@ function bsLabel(s){return s.bristolMax&&s.bristolMax!==s.bristol?s.bristol+'-'+
 const HAS_GS=true;
 const API='https://script.google.com/macros/s/AKfycbx3Jk5-uOfDpWNTmczGQkTCSodmoO2D9XvWzq_y7t0mmQEwQUmyYl__0MHY8cPUfliz/exec';
 async function call(fn,...args){const rt=m=>{const e=new Error(m);e.retry=1;return e};let r,j;
-  try{r=await fetch(API,{method:'POST',body:JSON.stringify({fn,args}),credentials:'omit',redirect:'follow'})}catch(e){e.retry=1;throw e}
+  const body=JSON.stringify({fn,args});try{r=await fetch(API,{method:'POST',body,credentials:'omit',redirect:'follow',keepalive:fn!=='getAll'&&body.length<60000})}catch(e){e.retry=1;throw e}
   if(!r.ok)throw rt('HTTP '+r.status);
   try{j=await r.json()}catch(x){throw rt('Respons server tidak terbaca')}
   if(j.error){const e=new Error(j.error);if(/lock|timeout|timed out|too many|service|try again|quota|internal|server|exceeded/i.test(j.error))e.retry=1;throw e}return j.result}
@@ -873,7 +875,7 @@ const QK='gia-queue-v1',CK='gia-cache-v1',FK='gia-failed-v1';
 const uid=()=>Math.random().toString(16).slice(2,10);
 const isNet=e=>!navigator.onLine||!!(e&&e.retry)||/network|connection|http 0|timed? ?out|failed to fetch|offline|load failed/i.test(String(e&&e.message||e));
 const queue=()=>LS.get(QK,[]);
-let syncing=false,flushing=false,offline=false;
+let syncing=false,flushing=false,offline=false,opsDone=0;
 function applyOp(o){const [col,id,data]=o.args;if(!D[col])return;
   if(o.fn==='put')D[col]=D[col].filter(x=>x.id!==id).concat([{...data,id}]);
   else if(o.fn==='patch')D[col]=D[col].map(x=>x.id===id?{...x,...data}:x);
@@ -891,17 +893,17 @@ async function flush(){
     try{await call(op.fn,...op.args)}catch(e){if(isNet(e)){net=true;break}
       let healed=false;if(op.fn==='patch'&&/tidak ditemukan/i.test(e.message||'')){const [c,id,data]=op.args,loc=(D[c]||[]).find(x=>x.id===id);if(loc){try{await call('put',c,id,{...loc,...data});healed=true}catch(e2){if(isNet(e2)){net=true;break}}}}
       if(!healed){const fl=LS.get(FK,[]);fl.push({op,err:String(e&&e.message||e),at:Date.now()});LS.set(FK,fl);toast('Gagal menyimpan: '+(e&&e.message||'ditolak'))}}
-    const q2=queue();if(q2.length&&(q2[0].id?q2[0].id===op.id:JSON.stringify(q2[0])===JSON.stringify(op)))q2.shift();LS.set(QK,q2);sent++}
+    opsDone++;const q2=queue();if(q2.length&&(q2[0].id?q2[0].id===op.id:JSON.stringify(q2[0])===JSON.stringify(op)))q2.shift();LS.set(QK,q2);sent++}
   flushing=false;offline=net;renderBanner();
   if(net){setTimeout(flush,15000);return}
   if(sent&&was)toast(sent+' catatan offline sudah terkirim');clearTimeout(flush.t);flush.t=setTimeout(()=>load(true),1500)}
 function fromCache(){const c=LS.get(CK,null);if(!c||!c.D)return false;COLS.forEach(k=>D[k]=c.D[k]||[]);LS.get(FK,[]).forEach(f=>applyOp(f.op));queue().forEach(applyOp);ready=true;return true}
 async function load(quiet){
-  if(!HAS_GS||syncing)return;syncing=true;
-  try{const all=await call('getAll');COLS.forEach(c=>D[c]=all[c]||[]);LS.set(CK,{at:Date.now(),D});LS.get(FK,[]).forEach(f=>applyOp(f.op));queue().forEach(applyOp);ready=true;offline=false;renderAll();flush()}
+  if(!HAS_GS)return;if(syncing){load.again=true;return}syncing=true;const v0=opsDone;
+  try{const all=await call('getAll');if(opsDone!==v0||flushing){load.again=true;return}COLS.forEach(c=>D[c]=all[c]||[]);LS.set(CK,{at:Date.now(),D});LS.get(FK,[]).forEach(f=>applyOp(f.op));queue().forEach(applyOp);ready=true;offline=false;renderAll();flush()}
   catch(e){if(isNet(e))offline=true;else if(!quiet)toast('Gagal memuat: '+(e&&e.message||'cek akses Sheet'));
     if(!ready&&!fromCache()&&SEED)useSeedReadOnly();else renderAll()}
-  finally{syncing=false}}
+  finally{syncing=false;if(load.again){load.again=false;setTimeout(()=>load(true),flushing?2500:600)}}}
 async function save(col,obj,id){
   if(!HAS_GS||readOnly){toast('Mode pratinjau. Buka lewat link Web App untuk menyimpan.');return false}
   const nid=id||uid(),doc={...obj,id:nid,createdAt:Date.now()};
@@ -1479,10 +1481,11 @@ function slDay(d,k){return D.sleeps.filter(z=>z.date===d&&z.end&&(!k||z.kind===k
 function slStale(z){return !!z&&slMin(z,1)>(z.kind==='malam'?16*60:6*60)}
 function slOngoing(){return D.sleeps.filter(z=>!z.end&&z.start&&diff(z.date,todayS())<=1).sort((a,b)=>(a.date+a.start).localeCompare(b.date+b.start)).pop()}
 function slKindNow(){const h=new Date().getHours();return h>=6&&h<18?'siang':'malam'}
+function slPend(id){return queue().some(o=>o.args&&o.args[1]===id)}
 function sleepNowHTML(){const z=slOngoing();
   if(readOnly)return z?`<div class="sleep-now"><img alt="" src="${fe('Sleeping face')}"><div class="tx"><b>Gia sedang tidur</b><small>sejak ${esc(z.start)}</small></div></div>`:'';
   if(z&&slStale(z))return `<div class="sleep-now stale"><img alt="" src="${fe('Alarm clock')}"><div class="tx"><b>Tidur ${z.kind==='malam'?'malam':'siang'} belum ditutup</b><small>sejak ${esc(dow(z.date))} ${esc(fmt(z.date))} ${esc(z.start)} · isi jam bangunnya</small></div><button class="primary" type="button" data-act="edit" data-col="sleeps" data-id="${esc(z.id)}">Isi jam</button></div>`;
-  if(z){const m=slMin(z,1);return `<div class="sleep-now"><img alt="" src="${fe('Sleeping face')}"><div class="tx"><b>Tidur ${z.kind==='malam'?'malam':'siang'} · ${m<1?'baru mulai':durShort(m)}</b><small>sejak ${esc(z.start)}</small></div><button class="primary" type="button" data-act="wake" data-id="${esc(z.id)}">Bangun</button></div>`}
+  if(z){const m=slMin(z,1);return `<div class="sleep-now"><img alt="" src="${fe('Sleeping face')}"><div class="tx"><b>Tidur ${z.kind==='malam'?'malam':'siang'} · ${m<1?'baru mulai':durShort(m)}</b><small>sejak ${esc(z.start)}${slPend(z.id)?' · <span class="sl-pend">menyimpan ke Sheet…</span>':''}</small></div><button class="primary" type="button" data-act="wake" data-id="${esc(z.id)}">Bangun</button></div>`}
   return `<div class="sleep-now"><img alt="" src="${fe('Crescent moon')}"><div class="tx"><b>Gia sedang bangun</b></div><button class="primary" type="button" data-act="sleep">Tidur</button></div>`}
 const AC_L={main:'Main',mandi:'Mandi',jemur:'Jemur / matahari',tummy:'Tummy time',jalan:'Jalan-jalan',lain:'Aktivitas lain'},AC_I={main:'Teddy bear',mandi:'Bathtub',jemur:'Sun',tummy:'Baby',jalan:'Baby bottle',lain:'Sparkles'};
 const acName=a=>a.kind==='lain'&&a.what?a.what:(AC_L[a.kind]||a.kind);
