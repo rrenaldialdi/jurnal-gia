@@ -556,6 +556,36 @@ body.xmas .age-pill{border-color:rgba(246,207,114,.45)}
 .xm-t{margin-left:auto;margin-right:10px;width:38px;height:38px;min-height:0;padding:0;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.14);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.22);color:#fff;box-shadow:none}
 .xm-t svg{width:20px;height:20px}.xm-t[aria-pressed="false"]{opacity:.7}
 .xm-t:active{transform:scale(.92)}
+
+/* Catat cepat */
+.qc{padding:14px 14px 12px;margin-bottom:16px;border:1px solid var(--line)}
+.qc-l{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.qc-l b{font:600 17px/1.2 var(--font-display)}
+.qc-in{width:100%;min-height:48px;max-height:220px;resize:none;border-radius:14px;padding:12px 14px;font:500 16px/1.4 var(--font-body);background:var(--surface2);color:var(--ink);border:1px solid var(--line)}
+.qc-in:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+#qc-ex{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+#qc-ex button{min-height:32px;padding:4px 10px;border-radius:99px;background:var(--surface2);color:var(--muted);font:600 12px/1.2 var(--font-body);box-shadow:none;border:0}
+#qc-prev{display:grid;gap:8px;margin-top:10px}#qc-prev:empty{display:none}
+.qc-c{display:flex;gap:10px;align-items:flex-start;background:var(--surface2);border-radius:14px;padding:10px 8px 10px 12px;border-left:3px solid var(--good)}
+.qc-c.bad{border-left-color:var(--warn)}.qc-c.off{opacity:.45}.qc-c.off .qc-m{text-decoration:line-through}
+.qc-c img{width:26px;height:26px;flex:none;margin-top:2px}
+.qc-t{flex:1;min-width:0}.qc-h{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline}
+.qc-h b{font-size:14px}.qc-h span{font-size:12px;color:var(--muted)}
+.qc-m{font-size:14px;margin-top:2px;overflow-wrap:anywhere}.qc-s{font-size:12.5px;color:var(--muted);margin-top:2px}
+.qc-w{font-size:12.5px;color:var(--warn);margin-top:4px}
+.qc-x{flex:none;width:36px;height:36px;min-height:0;padding:0;border-radius:50%;background:none;box-shadow:none;color:var(--muted);font-size:15px}
+#qc-save{width:100%;min-height:50px;margin-top:10px}
+.qc-sync{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:12.5px;font-weight:600;color:var(--muted)}
+.qc-sync i{width:8px;height:8px;border-radius:50%;background:var(--good);flex:none}
+.qc-sync.warn{color:var(--warn)}.qc-sync.warn i{background:var(--warn)}
+.qc-sync.bad{color:var(--bad)}.qc-sync.bad i{background:var(--bad)}
+.qc-sync span{flex:1}.qc-sync button{min-height:30px}
+.netbar.stuck{background:var(--bad-soft);color:var(--bad)}
+.fs-r{display:grid;grid-template-columns:minmax(0,1fr) 34%;gap:4px 10px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
+.fs-n{display:flex;align-items:center;gap:6px;flex-wrap:wrap;grid-column:1/3}.fs-n img{width:22px;height:22px}
+.fs-b{position:relative;height:8px;border-radius:99px;background:var(--surface3)}.fs-b span{position:absolute;inset:0 auto 0 0;border-radius:99px;background:var(--accent)}.fs-b span.hi{background:var(--warn)}
+.fs-b i{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--muted);border-radius:2px}
+.fs-p{font-weight:700;font-size:13px;text-align:right}
 </style>
 <style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
 </head>
@@ -570,6 +600,7 @@ body.xmas .age-pill{border-color:rgba(246,207,114,.45)}
   <div id="subnav" hidden><div class="seg" id="seg" role="tablist"></div></div>
   <div id="sheet-bg" aria-hidden="true"></div>
   <div class="sheet" id="sheet" role="menu" aria-label="Catatan"><div class="sh-h"><b>Mau catat apa?</b><span id="sh-sum"></span></div>
+    <button type="button" id="sh-qc" class="sh-qc"><img alt="" src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Keyboard/Flat/keyboard_flat.svg"><span class="sh-l">Ketik bebas</span><small class="sh-m">beberapa catatan sekaligus</small></button>
     <button type="button" data-quick="makan" data-focus="fo-items"><img alt="" src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Bowl%20with%20spoon/Flat/bowl_with_spoon_flat.svg"><span class="sh-l">Makan</span><small class="sh-m" data-meta="makan"></small></button>
     <button type="button" data-quick="cairan" data-focus=""><img alt="" src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Baby%20bottle/Flat/baby_bottle_flat.svg"><span class="sh-l">Cairan</span><small class="sh-m" data-meta="cairan"></small></button>
     <button type="button" data-quick="tidur" data-focus=""><img alt="" src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Sleeping%20face/Flat/sleeping_face_flat.svg"><span class="sh-l">Tidur</span><small class="sh-m" data-meta="tidur"></small></button>
@@ -582,6 +613,11 @@ body.xmas .age-pill{border-color:rgba(246,207,114,.45)}
   <div id="banner"></div>
 
   <section class="panel" id="p-ringkasan">
+    <div class="card qc" id="qc"><div class="qc-l"><b>Catat cepat</b></div>
+      <textarea class="qc-in" id="qc-in" rows="1" placeholder="Ketik apa saja, mis. makan siang: nasi tim, ayam | jemur jam 10.00 15 menit" aria-label="Catat cepat"></textarea>
+      <div id="qc-ex"><button type="button" data-qce="makan siang: nasi tim millet, ayam, labu siam">makan siang: …</button><button type="button" data-qce="tidur siang 10.00-11.40">tidur siang 10.00-11.40</button><button type="button" data-qce="bangun">bangun</button><button type="button" data-qce="jemur jam 08.00 15 menit">jemur 15 menit</button><button type="button" data-qce="pup lembek kuning jam 09.30">pup lembek</button><button type="button" data-qce="asip 120 ml jam 14.00">asip 120 ml</button></div>
+      <div id="qc-prev" aria-live="polite"></div><button type="button" class="primary" id="qc-save" hidden>Simpan</button>
+      <div class="qc-sync" id="qc-sync" role="status"></div></div>
     <div id="sleep-now-r"></div>
     <div id="meal-nudge"></div>
     <h2 class="hsec">Terakhir dicatat</h2>
@@ -780,6 +816,7 @@ body.xmas .age-pill{border-color:rgba(246,207,114,.45)}
 
   <section class="panel" id="p-pola">
     <div class="card" id="analysis"></div>
+    <div class="card" id="fruit-stool"></div>
     <div class="card"><h2>Bahan makanan dan kejadian merah-merah</h2>
       <div class="ing-count" id="ing-count"></div>
       <p class="muted small" style="margin:2px 0 8px" id="exp-note"></p>
@@ -881,8 +918,8 @@ function applyOp(o){const [col,id,data]=o.args;if(!D[col])return;
   if(o.fn==='put')D[col]=D[col].filter(x=>x.id!==id).concat([{...data,id}]);
   else if(o.fn==='patch')D[col]=D[col].map(x=>x.id===id?{...x,...data}:x);
   else if(o.fn==='del')D[col]=D[col].filter(x=>x.id!==id)}
-function enqueue(fn,args){const q=queue();q.push({id:uid(),fn,args});LS.set(QK,q);offline=true;renderBanner()}
-function bg(fn,args){const q=queue();q.push({id:uid(),fn,args});LS.set(QK,q);try{paintSleepNow()}catch(e){}flush()}
+function enqueue(fn,args){const q=queue();q.push({id:uid(),fn,args,at:Date.now()});LS.set(QK,q);offline=true;renderBanner()}
+function bg(fn,args){const q=queue();q.push({id:uid(),fn,args,at:Date.now()});LS.set(QK,q);try{paintSleepNow()}catch(e){}flush()}
 /* kirim ke Sheet; kalau sinyal putus, simpan di antrean dan kirim ulang nanti. null = masuk antrean */
 async function send(fn,...args){
   if(queue().length){enqueue(fn,args);flush();return null}
@@ -895,13 +932,13 @@ async function flush(){
       let healed=false;if(op.fn==='patch'&&/tidak ditemukan/i.test(e.message||'')){const [c,id,data]=op.args,loc=(D[c]||[]).find(x=>x.id===id);if(loc){try{await call('put',c,id,{...loc,...data});healed=true}catch(e2){if(isNet(e2)){net=true;break}}}}
       if(!healed){const fl=LS.get(FK,[]);fl.push({op,err:String(e&&e.message||e),at:Date.now()});LS.set(FK,fl);toast('Gagal menyimpan: '+(e&&e.message||'ditolak'))}}
     opsDone++;const q2=queue();if(q2.length&&(q2[0].id?q2[0].id===op.id:JSON.stringify(q2[0])===JSON.stringify(op)))q2.shift();LS.set(QK,q2);sent++}
-  flushing=false;offline=net;renderBanner();try{paintSleepNow()}catch(e){}
+  flushing=false;offline=net;if(!net&&!queue().length)LS.set(SK,Date.now());renderBanner();try{paintSleepNow()}catch(e){}
   if(net){setTimeout(flush,15000);return}
   if(sent&&was)toast(sent+' catatan offline sudah terkirim');clearTimeout(flush.t);flush.t=setTimeout(()=>load(true),1500)}
 function fromCache(){const c=LS.get(CK,null);if(!c||!c.D)return false;COLS.forEach(k=>D[k]=c.D[k]||[]);LS.get(FK,[]).forEach(f=>applyOp(f.op));queue().forEach(applyOp);ready=true;return true}
 async function load(quiet){
   if(!HAS_GS)return;if(syncing){load.again=true;return}syncing=true;const v0=opsDone;
-  try{const all=await call('getAll');if(opsDone!==v0||flushing){load.again=true;return}COLS.forEach(c=>D[c]=all[c]||[]);LS.set(CK,{at:Date.now(),D});LS.get(FK,[]).forEach(f=>applyOp(f.op));queue().forEach(applyOp);ready=true;offline=false;renderAll();flush()}
+  try{const all=await call('getAll');if(opsDone!==v0||flushing){load.again=true;return}COLS.forEach(c=>D[c]=all[c]||[]);LS.set(CK,{at:Date.now(),D});if(!queue().length)LS.set(SK,Date.now());LS.get(FK,[]).forEach(f=>applyOp(f.op));queue().forEach(applyOp);ready=true;offline=false;renderAll();flush()}
   catch(e){if(isNet(e))offline=true;else if(!quiet)toast('Gagal memuat: '+(e&&e.message||'cek akses Sheet'));
     if(!ready&&!fromCache()&&SEED)useSeedReadOnly();else renderAll()}
   finally{syncing=false;if(load.again){load.again=false;setTimeout(()=>load(true),flushing?2500:600)}}}
@@ -1366,16 +1403,17 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(GM){closeGM(true
 /* ---------- render ---------- */
 function renderAll(){try{setTimeout(shMeta,0);setTimeout(mealNudge,0)}catch(x){}
   $('age').textContent='Usia '+ageText(todayS())+' · lahir 31 Jan 2026';sceneN=0;paintHero();
-  renderBanner();renderSummary();renderHome();renderToday();renderTrials();renderFoods();renderIssues();renderGallery();renderBAB();renderSleep();renderAct();renderFluid();renderSupp();renderGrowth();renderPola();renderDokter();if($('viewer')&&!$('viewer').hidden)renderViewer();trialHint();scrollCharts();setTimeout(hydrate,30);
+  renderBanner();renderSummary();renderHome();renderToday();renderTrials();renderFoods();renderIssues();renderGallery();renderBAB();renderSleep();renderAct();renderFluid();renderSupp();renderGrowth();renderPola();try{fruitStool()}catch(x){}renderDokter();if($('viewer')&&!$('viewer').hidden)renderViewer();trialHint();scrollCharts();setTimeout(hydrate,30);
 }
 function renderBanner(){
   const b=$('banner');
   if(!ready){b.innerHTML='<div class="empty" style="margin-bottom:12px">Memuat jurnal...</div>';return}
   if(readOnly){b.innerHTML='<div class="banner" style="margin-bottom:14px"><span>Mode pratinjau. Simpan data hanya bisa lewat link Web App Apps Script, dengan akun Google yang punya akses edit ke Sheet.</span></div>';return}
   const qn=queue().length,net=offline?`<div class="netbar" role="status"><i></i><span>${offline?'Offline':'Mengirim'}${qn?' · '+qn+' catatan tersimpan di HP, belum terkirim':''}</span>${qn?'<button type="button" class="ghost sm" id="flush">Kirim</button>':''}</div>`:'';
+  const si=syncInfo(),stuck=si.stuck?`<div class="netbar stuck" role="alert"><i></i><span>${si.n} catatan belum masuk Sheet sejak ${(d=>String(d.getHours()).padStart(2,'0')+'.'+String(d.getMinutes()).padStart(2,'0'))(new Date(si.old))}</span><button type="button" class="ghost sm" id="flush">Kirim sekarang</button></div>`:'';try{paintSync()}catch(x){}
   const fn=LS.get(FK,[]).length,fail=fn?`<div class="netbar bad" role="alert"><i></i><span>${fn} catatan gagal tersimpan ke Sheet</span><button type="button" class="ghost sm" id="retryfail">Kirim ulang</button></div>`:'';
   const seeded=D.foods.length>0||D.stools.length>0;
-  b.innerHTML=fail+net+(seeded||!SEED?'':'<div class="banner" style="margin-bottom:14px"><span>Jurnal masih kosong. Masukkan data awal dari catatan Gia (CSV aplikasi dan catatan Agustus sampai November, sudah digabung dan duplikatnya disatukan)?</span><button class="primary" id="imp">Impor data awal</button></div>');
+  b.innerHTML=fail+(stuck||net)+(seeded||!SEED?'':'<div class="banner" style="margin-bottom:14px"><span>Jurnal masih kosong. Masukkan data awal dari catatan Gia (CSV aplikasi dan catatan Agustus sampai November, sudah digabung dan duplikatnya disatukan)?</span><button class="primary" id="imp">Impor data awal</button></div>');
 }
 function lastBy(arr,key='date'){return arr.slice().sort((a,b)=>(a[key]||'').localeCompare(b[key]||'')).pop()}
 function renderSummary(){
@@ -2139,6 +2177,165 @@ $('f-med').addEventListener('submit',async e=>{e.preventDefault();
 $('f-hist').addEventListener('submit',async e=>{e.preventDefault();
   const ok=await saveOrEdit('history',{sort:Date.now()/1e10+10,when:$('hi-when').value.trim(),text:$('hi-text').value.trim()});
   if(ok){$('hi-when').value='';$('hi-text').value='';toast('Tersimpan')}});
+/* ---------- Catat cepat: satu kotak teks untuk semua catatan ---------- */
+const QC_MON={jan:1,januari:1,feb:2,februari:2,mar:3,maret:3,apr:4,april:4,mei:5,jun:6,juni:6,jul:7,juli:7,agu:8,agt:8,agustus:8,ags:8,sep:9,sept:9,september:9,okt:10,oktober:10,nov:11,november:11,des:12,desember:12,dec:12};
+const QC_FRUIT=[['jambu biji',/\b(jambu biji|jambu|guava)\b/],['apel',/\b(apel|apple)\b/],['pir',/\b(pir|pear)\b/],['pisang',/\b(pisang|banana)\b/],['pepaya',/\b(pepaya|papaya)\b/],['mangga',/\bmangga\b/],['alpukat',/\b(alpukat|avocado)\b/],['melon',/\bmelon\b/],['semangka',/\bsemangka\b/],['jeruk',/\b(jeruk|orange)\b/],['anggur',/\banggur\b/],['buah naga',/\bbuah naga\b/],['kiwi',/\bkiwi\b/],['stroberi',/\b(stroberi|strawberry)\b/],['blueberry',/\b(blueberry|bluberi)\b/],['prune',/\b(prune|plum)\b/],['persik',/\b(persik|peach)\b/],['nanas',/\bnanas\b/],['kurma',/\bkurma\b/],['sawo',/\bsawo\b/],['buah',/\bbuah\b/]];
+function qcPad(n){return String(n).padStart(2,'0')}
+function qcDateOf(s,base){const T=todayS(),y=+T.slice(0,4),mo=+T.slice(5,7),td=+T.slice(8,10);let m,used='';
+  if((m=/\b(kemarin lusa|kemaren lusa)\b/.exec(s)))return{d:fromN(dayN(T)-2),used:m[0]};
+  if((m=/\b(kemarin|kemaren|kmrn|kmarin)\b/.exec(s)))return{d:fromN(dayN(T)-1),used:m[0]};
+  if((m=/\b(hari ini|hr ini)\b/.exec(s)))return{d:T,used:m[0]};
+  const mk=(dd,mm,yy)=>{if(!dd||dd>31||!mm||mm>12)return null;let Y=yy||y;if(!yy&&(mm>mo||(mm===mo&&dd>td)))Y--;return Y+'-'+qcPad(mm)+'-'+qcPad(dd)};
+  if((m=/\b(?:tgl|tanggal)?\s*(\d{1,2})\s+(jan|januari|feb|februari|mar|maret|apr|april|mei|jun|juni|jul|juli|agu|agt|ags|agustus|sep|sept|september|okt|oktober|nov|november|des|desember|dec)\b(?:\s+(20\d\d))?/.exec(s))){const d=mk(+m[1],QC_MON[m[2]],m[3]&&+m[3]);if(d)return{d,used:m[0]}}
+  if((m=/\b(\d{1,2})\/(\d{1,2})(?:\/(20\d\d))?\b/.exec(s))){const d=mk(+m[1],+m[2],m[3]&&+m[3]);if(d)return{d,used:m[0]}}
+  if((m=/\b(?:tgl|tanggal)\s*(\d{1,2})\b/.exec(s))){let dd=+m[1],mm=mo,Y=y;if(dd>td){mm--;if(!mm){mm=12;Y--}}return{d:Y+'-'+qcPad(mm)+'-'+qcPad(dd),used:m[0]}}
+  return{d:null,used:''}}
+function qcTimes(s){const out=[];let r=s;
+  r=r.replace(/\b(?:jam|jm|pk|pukul)\s*(\d{1,2})(?:[.:](\d{2}))?\b|\b(\d{1,2})[.:](\d{2})\b(?!\s*(?:ml|kg|cm))/g,(all,h1,m1,h2,m2)=>{const h=+(h1??h2),mi=+(m1??m2??0);if(h>23||mi>59)return all;out.push(qcPad(h)+':'+qcPad(mi));return ' @T'+(out.length-1)+' '});
+  return{times:out,rest:r}}
+function qcDur(s){let m,min=null;const r=s.replace(/\b(\d+(?:[.,]\d+)?)\s*(jam|j)\b(?:\s*(\d+)\s*(?:menit|mnt|m)\b)?|\b(\d+)\s*(?:menit|mnt|min|m)\b/g,(all,a,_u,b,c)=>{if(a!=null)min=(min||0)+Math.round(parseFloat(a.replace(',','.'))*60)+(b?+b:0);else min=(min||0)+(+c);return ' '});
+  return{min,rest:r}}
+const qcClean=s=>s.replace(/@T\d+/g,'').replace(/\s{2,}/g,' ').replace(/^[\s,:;\-–]+|[\s,:;\-–]+$/g,'').trim();
+function qcSplit(text){const out=[];text.split(/\n|\|/).forEach(line=>{
+  const re=/\b(?:makan\s+)?(?:pagi|siang|sore|malam|malem|snack|cemilan|camilan)\s*:/gi,cut=[0];let m;while((m=re.exec(line)))if(m.index>0)cut.push(m.index);cut.push(line.length);
+  for(let i=0;i<cut.length-1;i++){const p=line.slice(cut[i],cut[i+1]).trim();if(p)out.push(p)}});return out}
+function qcParse(text){const T=todayS();let ctxDate=T;const res=[];
+  qcSplit(text).forEach(raw=>{const low=raw.toLowerCase().replace(/\bmalem\b/g,'malam').replace(/\bsiang2\b/g,'siang').replace(/\btdr\b/g,'tidur').replace(/\bbgn\b/g,'bangun');
+    const prev=res[res.length-1];if(/^\s*\(/.test(raw)&&prev&&!prev.bad&&prev.obj&&'note' in prev.obj){const add=raw.replace(/^\s*\(|\)\s*/g,' ').trim();prev.obj.note=prev.obj.note?prev.obj.note+'. '+add:cap1(add);prev.sub=[prev.sub,add].filter(Boolean).join(' · ');
+      if(prev.col==='foods'&&!prev.obj.appetite){const a=/\b(lahap|habis)\b/.test(low)?'lahap':/\b(gamau|ga mau|nolak)\b/.test(low)&&!/\bmau\s+makan\b/.test(low)?'tidak mau':/\b(sedikit|dikit)\b/.test(low)?'sedikit':'';if(a){prev.obj.appetite=a;prev.sub='nafsu: '+a+' · '+prev.sub}}return}
+    const dt=qcDateOf(low);let s=low;if(dt.used)s=s.replace(dt.used,' ');
+    if(dt.d&&!qcClean(s.replace(/\b(tgl|tanggal|tanggal)\b/g,''))){ctxDate=dt.d;return}
+    const date=dt.d||ctxDate;const e=qcOne(raw,s,date);if(e)res.push(e)});
+  return res}
+function qcOne(raw,s,date){
+  const tm=qcTimes(s);s=tm.rest;const t0=tm.times[0]||'',t1=tm.times[1]||'';
+  const has=re=>re.test(s);
+  const mealM=/\b(?:makan\s+)?(pagi|siang|sore|malam|snack|cemilan|camilan)\s*:/.exec(s);
+  // pertumbuhan
+  if(has(/\b(berat|bb|timbang)\b/)||has(/\b(panjang|pb|tinggi)\b.*\bcm\b/)){const w=/(\d+(?:[.,]\d+)?)\s*(?:kg)\b/.exec(s)||/\b(?:berat|bb)\s*(\d+(?:[.,]\d+)?)/.exec(s),l=/(\d+(?:[.,]\d+)?)\s*cm\b/.exec(s);
+    const W=w?parseFloat(w[1].replace(',','.')):null,L=l?parseFloat(l[1].replace(',','.')):null;if(W==null&&L==null)return qcBad(raw,'Tulis angkanya, mis. "berat 8,2 kg" atau "panjang 72 cm".');
+    return{col:'growth',icon:'Balance scale',label:'Tumbuh kembang',date,main:[W!=null?W+' kg':'',L!=null?L+' cm':''].filter(Boolean).join(' · '),obj:{date,weight:W,length:L,note:''}}}
+  // popok
+  if(has(/\b(popok|pampers|diapers?|pipis)\b/)&&!has(/\b(bab|pup|eek)\b/)){const n=+((/(\d+)\s*(?:x|kali)?/.exec(s)||[])[1]||1);
+    return{col:'diapers',icon:'Droplet',label:'Popok basah',date,main:'+'+n+' popok basah',inc:n}}
+  // BAB
+  if(has(/\b(bab|pup|pupup|eek|poop|pupnya|e'e)\b/)){let bs=0;const sh=[[7,/\b(cair|diare|air)\b/],[6,/\b(ambyar|encer|mencret|berair|lembek banget)\b/],[5,/\b(lembek|pasta|lunak)\b/],[4,/\b(normal|lembut|bagus|padat|pisang)\b/],[3,/\b(agak keras|retak)\b/],[2,/\b(keras|kering)\b/],[1,/\b(bulat|butiran|kambing)\b/]];
+    for(const [n,re] of sh)if(re.test(s)){bs=n;break}
+    const colors=['coklat gelap','coklat muda','kuning','hijau','coklat','hitam','ada darah','merah'];const col=colors.find(c=>s.includes(c))||'';
+    const strain=/\b(mengejan|ngeden|ngejan|susah)\b/.test(s);
+    const note=qcClean(s.replace(/\b(bab|pup|pupup|eek|poop|pupnya|tadi)\b/g,'').replace(new RegExp(sh.map(x=>x[1].source).join('|'),'g'),'').replace(col,'').replace(/\b(mengejan|ngeden|ngejan|warna|warnanya|bentuk|bentuknya)\b/g,''));
+    return{col:'stools',icon:'Pile of poo',label:'BAB',date,time:t0,main:bs?'Bentuk '+bs+(col?' · '+col:''):'Bentuk belum disebut',warn:bs?'':'Bentuknya dianggap normal (4). Tambah kata mis. "keras", "lembek", atau "ambyar".',sub:note,obj:{date,time:t0,bristol:bs||4,bristolMax:bs||4,color:col==='merah'?'ada darah':col,strain,note:note?cap1(note):'',until:'',est:false}}}
+  // bangun (tutup tidur yang berjalan)
+  if(/^\s*(gia\s+)?(udah\s+|sudah\s+)?bangun\b/.test(s)&&!/\btidur\b/.test(s)){const z=slOngoing();const end=t0||nowHM();
+    if(!z)return qcBad(raw,'Tidak ada tidur yang sedang berjalan untuk ditutup.');
+    return{col:'sleeps',icon:'Sun',label:'Bangun',date:z.date,main:'Tidur '+(z.kind==='malam'?'malam':'siang')+' '+z.start+' sampai '+end,patch:{id:z.id,data:{end}}}}
+  // tidur
+  if(has(/\b(tidur|bobo|bobok|nap|tidurnya)\b/)){let st=t0,en=t1;const bi=s.indexOf('bangun'),ti=s.search(/@T0/);
+    if(!t1&&t0&&bi>-1&&bi<ti){st='';en=t0}
+    const d=qcDur(s);if(st&&!en&&d.min){const m=hm2m(st)+d.min;en=qcPad(Math.floor(m/60)%24)+':'+qcPad(m%60)}
+    let kind=/\bmalam\b/.test(s)?'malam':/\bsiang\b|\bpagi\b|\bsore\b|\bnap\b/.test(s)?'siang':(st&&hm2m(st)>=17*60?'malam':'siang');
+    if(!st){if(/\b(kebangun|nyenyak|bangun|rewel|susah|gelisah|nangis)\b/.test(s)){const good=/\b(ga kebangun|gak kebangun|tidak kebangun|nyenyak|pules|bagus)\b/.test(s);const title=cap1(qcClean(qcKeepCase(raw,qcClean(s))));
+      return{col:'issues',icon:good?'Glowing star':'Sleeping face',label:good?'Kondisi baik':'Keluhan tidur',date,main:title,obj:{date,time:'',type:good?'baik':'tidur',title,area:'',severity:good?0:1,flare:false,afterMeal:'',confounders:[],note:'',status:good?'selesai':'aktif',until:'',src:'teks'}}}
+      return qcBad(raw,'Tulis jam tidurnya, mis. "tidur siang 10.00-11.40".')}
+    const note=qcClean(d.rest.replace(/\b(tidur|bobo|bobok|nap|tidurnya|siang|malam|sampai|sampe|smp|bangun|jam|dari)\b/g,' ').replace(/[-–]/g,' '));
+    return{col:'sleeps',icon:kind==='malam'?'Crescent moon':'Sleeping face',label:kind==='malam'?'Tidur malam':'Tidur siang',date,main:st+(en?' sampai '+en:' · masih tidur'),sub:note,obj:{date,start:st,end:en||'',kind,note:note?cap1(note):''}}}
+  // makanan (label waktu makan atau kata makan)
+  if(mealM||/^\s*(makan|mpasi|menu|maem|mamam)\b/.test(s)){
+    let meal=mealM?mealM[1]:(/\b(pagi|siang|sore|malam|snack|cemilan|camilan)\b/.exec(s)||[])[1];
+    if(meal==='cemilan'||meal==='camilan')meal='snack';
+    if(!meal){const m=hm2m(t0||nowHM());meal=m<600?'pagi':m<900?'siang':m<1080?'sore':'malam'}
+    const mom=/\b(mommy|mom|ibu|mama|bunda|aku|saya)\b/.test(s);
+    let body=s.slice(mealM?mealM.index+mealM[0].length:0);if(!mealM)body=body.replace(/^\s*(makan|mpasi|menu|maem|mamam)\b\s*(pagi|siang|sore|malam|snack|cemilan|camilan)?\s*:?/,'');
+    body=body.replace(/\b(mommy|mom|bunda)\b/g,'').replace(/\(([^)]*)$/,'($1)');
+    let app='',notes=[];
+    const APP=[['lahap',/\b(lahap|habis|abis|banyak|semangat|nambah)\b/],['tidak mau',/\b(gamau|ga mau|gak mau|nggak mau|tidak mau|nolak|menolak|ogah)\b/],['sedikit',/\b(sedikit|dikit|setengah|1\/2 porsi|ga habis|gak habis|tidak habis|cm sedikit|cuma sedikit)\b/]];
+    body=body.replace(/\(([^)]*)\)/g,(a,inner)=>{if(/makan|habis|lahap|sedikit|dikit|mau|nolak|porsi/.test(inner)){notes.push(inner.trim());return ' '}return a});
+    // kalimat catatan setelah titik/koma panjang: "habis lahap", "makan cm sedikit"
+    const parts=body.split(',').map(x=>x.trim()).filter(Boolean);const items=[];
+    parts.forEach(p=>{const isNote=APP.some(([,re])=>re.test(p))&&p.split(' ').length<=6&&!/\d+\s*(potong|sdt|sdm|gr|g|ml|buah)\b/.test(p)||/^(makan|habis|tp|tapi)\b/.test(p);if(isNote)notes.push(p);else items.push(p)});
+    const nt=notes.join('. ');for(const [k,re] of APP)if(re.test(nt)){app=k;break}
+    const it=items.join(', ').replace(/\s+/g,' ').trim();
+    if(!it)return qcBad(raw,'Tulis menunya setelah titik dua, mis. "makan siang: nasi tim, ayam, labu".');
+    const items0=qcKeepCase(raw,it);
+    return{col:'foods',icon:'Bowl with spoon',label:(mom?'Makan Mommy':'Makan')+' '+meal,date,main:items0,sub:[app?'nafsu: '+app:'',nt&&nt!==app?nt:''].filter(Boolean).join(' · '),dup:D.foods.some(f=>f.date===date&&f.meal===meal&&(f.kind||'bayi')===(mom?'mom':'bayi')),obj:{date,meal,kind:mom?'mom':'bayi',items:items0,tags:parseTags(items0),amount:'',asi:'',appetite:app,note:nt?cap1(nt):'',src:'teks'}}}
+  // cairan
+  if(has(/\b(asip|asi|nen|nenen|menyusu|susu|sufor|formula|minum|air putih|air)\b/)){let kind='lain',what='';
+    if(/\b(asip|asi perah|dot)\b/.test(s))kind='asip';else if(/\b(asi|nen|nenen|menyusu|menyusui|dbf)\b/.test(s))kind='asi';else if(/\b(sufor|formula)\b/.test(s))kind='sufor';else if(/\b(air putih|air|minum air)\b/.test(s))kind='air';else{what=/\bsusu\b/.test(s)?'susu':'minuman'}
+    const ml=(/(\d+)\s*(?:ml|cc)\b/.exec(s)||[])[1],d=qcDur(s.replace(/(\d+)\s*(?:ml|cc)\b/,' '));
+    if(kind!=='asi'&&!ml)return qcBad(raw,'Tulis jumlahnya, mis. "asip 120 ml jam 14.00".');
+    const FL={asip:'ASI perah',asi:'ASI langsung',sufor:'Susu formula',air:'Air putih',lain:'Minum'};
+    return{col:'fluids',icon:'Baby bottle',label:FL[kind],date,time:t0,main:[ml?ml+' ml':'',kind==='asi'&&d.min?d.min+' menit':'',what].filter(Boolean).join(' · ')||'ASI langsung',obj:{date,time:t0||(date===todayS()?nowHM():''),kind,what,ml:ml?+ml:'',dur:kind==='asi'&&d.min?String(d.min):'',note:''}}}
+  // aktivitas
+  if(has(/\b(aktivitas|jemur|berjemur|mandi|main|bermain|tummy|jalan|jalan2|jalan-jalan|renang|berenang|stroller|merangkak|playground)\b/)){
+    const map=[['jemur',/\b(jemur|berjemur|matahari)\b/],['mandi',/\bmandi\b/],['tummy',/\btummy\b/],['jalan',/\b(jalan|jalan2|jalan-jalan|stroller)\b/],['main',/\b(main|bermain)\b/]];
+    const kind=(map.find(([,re])=>re.test(s))||['lain'])[0];const d=qcDur(s);
+    const what=kind==='lain'?cap1(qcClean(d.rest.replace(/\b(aktivitas|selama|jam)\b/g,' '))):'';
+    const AL={main:'Main',mandi:'Mandi',jemur:'Jemur',tummy:'Tummy time',jalan:'Jalan-jalan',lain:what||'Aktivitas'};
+    const note=kind==='lain'?'':cap1(qcClean(d.rest.replace(/\b(aktivitas|jemur|berjemur|matahari|mandi|tummy|time|jalan|jalan2|jalan-jalan|stroller|main|bermain|selama|jam)\b/g,' ')));
+    return{col:'activities',icon:'Sun',label:AL[kind],date,time:t0,main:[t0?t0.replace(':','.'):'',d.min?d.min+' menit':''].filter(Boolean).join(' · ')||'tanpa jam',sub:note,obj:{date,time:t0||(date===todayS()?nowHM():''),kind,what:kind==='lain'?what:'',dur:d.min?String(d.min):'',note}}}
+  // suplemen
+  if(has(/\b(suplemen|vitamin|vit|d3|zinc|zink|probiotik|minyak ikan|omega|fe|zat besi|elkana|interlac|lacto)\b/)){
+    const dose=(/(\d+(?:[.,]\d+)?\s*(?:tetes|ml|sdt|sdm|tablet|kapsul|mg|iu|drop))/.exec(s)||[])[1]||'';
+    const name=cap1(qcClean(s.replace(dose,' ').replace(/\b(suplemen|minum|kasih|dikasih)\b/g,' ')));
+    return{col:'supps',icon:'Pill',label:'Suplemen',date,time:t0,main:name+(dose?' · '+dose:''),obj:{date,time:t0||(date===todayS()?nowHM():''),name,dose,note:''}}}
+  // kondisi
+  if(has(/\b(kondisi|keluhan|merah|merah2|ruam|bintik|gatal|bentol|biduran|demam|panas|batuk|pilek|muntah|kulit|eksim|rewel|bengkak|ruam|perkembangan|baik|membaik|bisa|pertama kali)\b/)){
+    const good=/^\s*(baik|kabar baik|perkembangan)\b|\b(udah bisa|sudah bisa|pertama kali|bisa\s+\w+|membaik|nyenyak)\b/.test(s)&&!/\b(merah|ruam|gatal|demam|batuk|pilek|muntah|bentol)\b/.test(s);
+    const title=cap1(qcClean(qcKeepCase(raw,qcClean(s.replace(/^\s*(kondisi|keluhan|baik|kabar baik|perkembangan)\s*:?/,'')))));
+    const sk=/merah|ruam|bintik|gatal|bentol|biduran|kulit|bengkak|eksim/.test(s);
+    const type=good?'baik':sk?'kulit':/tidur|begadang/.test(s)?'tidur':/rewel|nangis|mood/.test(s)?'mood':/demam|panas|batuk|pilek|muntah/.test(s)?'lain':'lain';
+    return{col:'issues',icon:good?'Glowing star':'Lotion bottle',label:good?'Kondisi baik':'Keluhan',date,time:t0,main:title,obj:{date,time:t0,type,title,area:'',severity:good?0:2,flare:!good&&sk,afterMeal:'',confounders:[],note:'',status:good?'selesai':'aktif',until:'',src:'teks'}}}
+  return qcBad(raw,'Belum paham. Awali dengan kata seperti makan siang:, tidur, bangun, pup, asip, jemur, vitamin, atau berat.')}
+function qcBad(raw,why){return{bad:true,label:'Belum terbaca',main:raw,warn:why}}
+function qcKeepCase(raw,low){const i=raw.toLowerCase().indexOf(low);return i>-1?raw.slice(i,i+low.length):low}
+let qcRes=[],qcOff=new Set();
+function qcRender(){const box=$('qc-prev'),btn=$('qc-save'),v=$('qc-in').value.trim();
+  if(!v){box.innerHTML='';btn.hidden=true;$('qc-ex').hidden=false;return}
+  $('qc-ex').hidden=true;
+  const ok=qcRes.filter((e,i)=>!e.bad&&!qcOff.has(i)).length;
+  box.innerHTML=qcRes.map((e,i)=>`<div class="qc-c${e.bad?' bad':''}${qcOff.has(i)?' off':''}"><img alt="" src="${fe(e.bad?'Thinking face':e.icon)}"><div class="qc-t"><div class="qc-h"><b>${esc(e.label)}</b>${e.bad?'':`<span>${esc(e.date===todayS()?'hari ini':dow(e.date)+', '+fmt(e.date))}${e.time?' · '+esc(e.time.replace(':','.')):''}</span>`}</div><div class="qc-m">${esc(e.main)}</div>${e.sub?`<div class="qc-s">${esc(e.sub)}</div>`:''}${e.warn?`<div class="qc-w">${esc(e.warn)}</div>`:''}${e.dup&&!e.bad?`<div class="qc-w">Sudah ada catatan ${esc(e.label.toLowerCase())} di tanggal ini. Tetap disimpan sebagai catatan baru.</div>`:''}</div>${e.bad?'':`<button type="button" class="qc-x" data-qcx="${i}" aria-label="${qcOff.has(i)?'Pakai lagi':'Jangan simpan'} ${esc(e.label)}">${qcOff.has(i)?'↺':'✕'}</button>`}</div>`).join('');
+  btn.hidden=!ok;btn.textContent=ok===1?'Simpan 1 catatan':'Simpan '+ok+' catatan'}
+function qcUpdate(){qcRes=qcParse($('qc-in').value);qcOff=new Set();qcRender()}
+function qcGrow(){const t=$('qc-in');t.style.height='auto';t.style.height=Math.min(t.scrollHeight,220)+'px'}
+async function qcSave(){if(readOnly){toast('Mode pratinjau.');return}const list=qcRes.filter((e,i)=>!e.bad&&!qcOff.has(i));let n=0;
+  for(const e of list){if(e.patch){await patch(e.col,e.patch.id,e.patch.data)}
+    else if(e.col==='diapers'){const x=D.diapers.find(q=>q.date===e.date);await save('diapers',{date:e.date,wet:Math.max(0,(x?x.wet:0)+e.inc)},e.date)}
+    else await save(e.col,e.obj);n++}
+  const left=qcRes.filter(e=>e.bad).map(e=>e.main).join('\n');$('qc-in').value=left;qcGrow();qcUpdate();
+  toast(n+' catatan '+(offline?'tersimpan di HP, dikirim saat ada sinyal':'tersimpan')+(left?'. Yang belum terbaca masih di kotak.':''))}
+function qcInit(){const i=$('qc-in');if(!i)return;let t;i.addEventListener('input',()=>{qcGrow();clearTimeout(t);t=setTimeout(qcUpdate,220)});
+  i.addEventListener('keydown',e=>{if(e.key==='Enter'&&(e.metaKey||e.ctrlKey)){e.preventDefault();qcUpdate();qcSave()}});
+  $('qc-save').addEventListener('click',qcSave);
+  $('qc-prev').addEventListener('click',e=>{const b=e.target.closest('[data-qcx]');if(!b)return;const k=+b.dataset.qcx;qcOff.has(k)?qcOff.delete(k):qcOff.add(k);qcRender()});
+  $('qc-ex').addEventListener('click',e=>{const b=e.target.closest('[data-qce]');if(!b)return;i.value=b.dataset.qce;qcGrow();qcUpdate();i.focus()});
+  const sb=$('sh-qc');if(sb)sb.addEventListener('click',()=>{toggleSheet(false);setTab('ringkasan');window.scrollTo(0,0);setTimeout(()=>i.focus(),120)})}
+
+/* ---------- status sinkron ---------- */
+var SK='gia-lastsync';
+function markSynced(){LS.set(SK,Date.now());paintSync()}
+function syncInfo(){const q=queue(),now=Date.now();let old=now;q.forEach(o=>{if(o.at&&o.at<old)old=o.at});
+  return{n:q.length,old,stuck:q.length>0&&now-old>5*60e3,last:LS.get(SK,0)}}
+function agoTxt(t){const m=Math.round((Date.now()-t)/6e4);return m<1?'baru saja':m<60?m+' mnt lalu':m<1440?Math.floor(m/60)+' jam lalu':Math.floor(m/1440)+' hari lalu'}
+function paintSync(){const el=$('qc-sync');if(!el)return;const s=syncInfo(),hm=t=>{const d=new Date(t);return qcPad(d.getHours())+'.'+qcPad(d.getMinutes())};
+  el.className='qc-sync '+(s.stuck?'bad':s.n?'warn':'ok');
+  el.innerHTML=s.stuck?`<i></i><span>${s.n} catatan belum masuk Sheet sejak ${hm(s.old)}</span><button type="button" class="ghost sm" id="flush">Kirim</button>`:s.n?`<i></i><span>${s.n} catatan sedang dikirim…</span>`:s.last?`<i></i><span>Tersinkron dengan Sheet · ${agoTxt(s.last)}</span>`:`<i></i><span>Belum tersinkron</span>`}
+
+/* ---------- pola: buah dan pup lembek ---------- */
+function fruitStool(){const el=$('fruit-stool');if(!el)return;
+  const loose=d=>stoolOn(d).some(s=>(s.bristolMax||s.bristol)>=6),hasSt=d=>stoolOn(d).length>0;
+  const fdays={};babyFoods().forEach(f=>{const txt=(f.tags&&f.tags.length?f.tags.join(', '):f.items||'').toLowerCase();QC_FRUIT.forEach(([n,re])=>{if(n==='buah')return;if(re.test(txt))(fdays[n]=fdays[n]||new Set()).add(f.date)})});
+  const anyF=new Set();Object.values(fdays).forEach(st=>st.forEach(d=>anyF.add(d)));
+  const sd=[...new Set(D.stools.map(s=>s.date))].sort();if(!sd.length){el.innerHTML='<h2>Buah dan pup lembek</h2><p class="muted small">Belum ada catatan BAB.</p>';return}
+  const d0=sd[0],T=todayS();let bn=0,bl=0;for(let n=dayN(d0);n<=dayN(T);n++){const d=fromN(n);if(!hasSt(d))continue;if(anyF.has(d)||anyF.has(fromN(n-1)))continue;bn++;if(loose(d))bl++}
+  const base=bn?bl/bn:0;
+  const rows=Object.entries(fdays).map(([name,st])=>{let n=0,l=0;st.forEach(d=>{const d1=fromN(dayN(d)+1);if(!hasSt(d)&&!hasSt(d1))return;n++;if(loose(d)||loose(d1))l++});return{name,n,l,r:n?l/n:0}}).filter(r=>r.n>=2).sort((a,b)=>b.r-a.r||b.n-a.n);
+  const pc=x=>Math.round(x*100)+'%';
+  let h=`<h2>Buah dan pup lembek</h2><p class="muted small" style="margin:2px 0 10px">Seberapa sering pup lembek atau ambyar (bentuk 6 sampai 7) muncul di hari yang sama atau sehari setelah Gia makan buah. Garis abu-abu: hari tanpa buah (${pc(base)} dari ${bn} hari). Pola, bukan bukti penyebab.</p>`;
+  if(!rows.length)h+='<p class="muted small">Belum cukup data. Butuh minimal 2 kali makan buah yang sama dengan catatan BAB.</p>';
+  rows.forEach(r=>{const hi=r.n>=3&&r.r>=base+.2;h+=`<div class="fs-r"><div class="fs-n"><img alt="" loading="lazy" src="${iconFor(r.name)}"><b>${esc(r.name)}</b><span class="small muted">${r.l}/${r.n} kali</span>${hi?'<span class="pill warn">lebih sering</span>':''}</div><div class="fs-b"><span class="${hi?'hi':''}" style="width:${Math.max(2,Math.round(r.r*100))}%"></span><i style="left:${Math.round(base*100)}%"></i></div><div class="fs-p">${pc(r.r)}</div></div>`});
+  el.innerHTML=h}
+
+qcInit();setInterval(()=>{try{renderBanner()}catch(e){}},30000);
 setTab((location.hash||'').slice(1)||'ringkasan');start();
 })();
 </script>
