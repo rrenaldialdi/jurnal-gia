@@ -132,7 +132,8 @@ fieldset legend{text-transform:uppercase;letter-spacing:.1em;font-size:10.5px}
 .edit-only{display:none!important}#edm-body .edit-only:not([hidden]){display:flex!important}
 #edm-foot{padding-top:6px;margin-top:6px;border-top:0}#edm-foot:empty{display:none}#edm-foot button{width:100%;min-height:48px}
 #edm-body>form button[type=submit]{width:100%;min-height:52px;margin-top:6px}
-.sl-pend{color:var(--warn)}
+.sl-pend{color:var(--warn);white-space:nowrap}.sl-ok{color:var(--good);white-space:nowrap}
+.sleep-now button.primary{min-width:92px;min-height:48px;touch-action:manipulation}
 .entry:has([data-ed]),tr:has([data-ed]){cursor:pointer}.entry .act:has(> i[hidden]:only-child){display:none}.entry:has([data-ed]):active{background:var(--surface3)}
 .edit-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:-4px 0 12px;padding:8px 8px 8px 14px;border-radius:var(--r-sm);background:var(--accent-soft);color:#DCE7FF;font-size:13.5px;font-weight:700}
 .edit-bar button{padding:6px 14px}
@@ -865,7 +866,7 @@ function bsLabel(s){return s.bristolMax&&s.bristolMax!==s.bristol?s.bristol+'-'+
 const HAS_GS=true;
 const API='https://script.google.com/macros/s/AKfycbx3Jk5-uOfDpWNTmczGQkTCSodmoO2D9XvWzq_y7t0mmQEwQUmyYl__0MHY8cPUfliz/exec';
 async function call(fn,...args){const rt=m=>{const e=new Error(m);e.retry=1;return e};let r,j;
-  const body=JSON.stringify({fn,args});try{r=await fetch(API,{method:'POST',body,credentials:'omit',redirect:'follow',keepalive:fn!=='getAll'&&body.length<60000})}catch(e){e.retry=1;throw e}
+  const body=JSON.stringify({fn,args}),ac=typeof AbortController!=='undefined'?new AbortController():null,tm=ac&&setTimeout(()=>ac.abort(),fn==='getAll'||/photo/i.test(fn)?60000:30000);try{r=await fetch(API,{method:'POST',body,credentials:'omit',redirect:'follow',keepalive:fn!=='getAll'&&body.length<60000,signal:ac?ac.signal:undefined})}catch(e){clearTimeout(tm);e.retry=1;throw e}clearTimeout(tm);
   if(!r.ok)throw rt('HTTP '+r.status);
   try{j=await r.json()}catch(x){throw rt('Respons server tidak terbaca')}
   if(j.error){const e=new Error(j.error);if(/lock|timeout|timed out|too many|service|try again|quota|internal|server|exceeded/i.test(j.error))e.retry=1;throw e}return j.result}
@@ -881,7 +882,7 @@ function applyOp(o){const [col,id,data]=o.args;if(!D[col])return;
   else if(o.fn==='patch')D[col]=D[col].map(x=>x.id===id?{...x,...data}:x);
   else if(o.fn==='del')D[col]=D[col].filter(x=>x.id!==id)}
 function enqueue(fn,args){const q=queue();q.push({id:uid(),fn,args});LS.set(QK,q);offline=true;renderBanner()}
-function bg(fn,args){const q=queue();q.push({id:uid(),fn,args});LS.set(QK,q);flush()}
+function bg(fn,args){const q=queue();q.push({id:uid(),fn,args});LS.set(QK,q);try{paintSleepNow()}catch(e){}flush()}
 /* kirim ke Sheet; kalau sinyal putus, simpan di antrean dan kirim ulang nanti. null = masuk antrean */
 async function send(fn,...args){
   if(queue().length){enqueue(fn,args);flush();return null}
@@ -894,7 +895,7 @@ async function flush(){
       let healed=false;if(op.fn==='patch'&&/tidak ditemukan/i.test(e.message||'')){const [c,id,data]=op.args,loc=(D[c]||[]).find(x=>x.id===id);if(loc){try{await call('put',c,id,{...loc,...data});healed=true}catch(e2){if(isNet(e2)){net=true;break}}}}
       if(!healed){const fl=LS.get(FK,[]);fl.push({op,err:String(e&&e.message||e),at:Date.now()});LS.set(FK,fl);toast('Gagal menyimpan: '+(e&&e.message||'ditolak'))}}
     opsDone++;const q2=queue();if(q2.length&&(q2[0].id?q2[0].id===op.id:JSON.stringify(q2[0])===JSON.stringify(op)))q2.shift();LS.set(QK,q2);sent++}
-  flushing=false;offline=net;renderBanner();
+  flushing=false;offline=net;renderBanner();try{paintSleepNow()}catch(e){}
   if(net){setTimeout(flush,15000);return}
   if(sent&&was)toast(sent+' catatan offline sudah terkirim');clearTimeout(flush.t);flush.t=setTimeout(()=>load(true),1500)}
 function fromCache(){const c=LS.get(CK,null);if(!c||!c.D)return false;COLS.forEach(k=>D[k]=c.D[k]||[]);LS.get(FK,[]).forEach(f=>applyOp(f.op));queue().forEach(applyOp);ready=true;return true}
@@ -1481,12 +1482,19 @@ function slDay(d,k){return D.sleeps.filter(z=>z.date===d&&z.end&&(!k||z.kind===k
 function slStale(z){return !!z&&slMin(z,1)>(z.kind==='malam'?16*60:6*60)}
 function slOngoing(){return D.sleeps.filter(z=>!z.end&&z.start&&diff(z.date,todayS())<=1).sort((a,b)=>(a.date+a.start).localeCompare(b.date+b.start)).pop()}
 function slKindNow(){const h=new Date().getHours();return h>=6&&h<18?'siang':'malam'}
+function setHTML(el,h){if(!el||el.__h===h)return;const t=document.createElement('div');t.innerHTML=h;
+  const o=el.firstElementChild,n=t.firstElementChild,ob=o&&o.querySelector('button'),nb=n&&n.querySelector('button');
+  if(o&&n&&ob&&nb&&ob.outerHTML===nb.outerHTML&&o.className===n.className){const ot=o.querySelector('.tx'),nt=n.querySelector('.tx');if(ot&&nt)ot.innerHTML=nt.innerHTML;const oi=o.querySelector('img'),ni=n.querySelector('img');if(oi&&ni&&oi.src!==ni.src)oi.src=ni.src}
+  else el.innerHTML=h;el.__h=h}
+function paintSleepNow(){const h=sleepNowHTML();setHTML($('sleep-now-t'),h);setHTML($('sleep-now-r'),slOngoing()?h:'')}
 function slPend(id){return queue().some(o=>o.args&&o.args[1]===id)}
 function sleepNowHTML(){const z=slOngoing();
   if(readOnly)return z?`<div class="sleep-now"><img alt="" src="${fe('Sleeping face')}"><div class="tx"><b>Gia sedang tidur</b><small>sejak ${esc(z.start)}</small></div></div>`:'';
   if(z&&slStale(z))return `<div class="sleep-now stale"><img alt="" src="${fe('Alarm clock')}"><div class="tx"><b>Tidur ${z.kind==='malam'?'malam':'siang'} belum ditutup</b><small>sejak ${esc(dow(z.date))} ${esc(fmt(z.date))} ${esc(z.start)} · isi jam bangunnya</small></div><button class="primary" type="button" data-act="edit" data-col="sleeps" data-id="${esc(z.id)}">Isi jam</button></div>`;
   if(z){const m=slMin(z,1);return `<div class="sleep-now"><img alt="" src="${fe('Sleeping face')}"><div class="tx"><b>Tidur ${z.kind==='malam'?'malam':'siang'} · ${m<1?'baru mulai':durShort(m)}</b><small>sejak ${esc(z.start)}${slPend(z.id)?' · <span class="sl-pend">menyimpan ke Sheet…</span>':''}</small></div><button class="primary" type="button" data-act="wake" data-id="${esc(z.id)}">Bangun</button></div>`}
-  return `<div class="sleep-now"><img alt="" src="${fe('Crescent moon')}"><div class="tx"><b>Gia sedang bangun</b></div><button class="primary" type="button" data-act="sleep">Tidur</button></div>`}
+  const lw=D.sleeps.filter(x=>x.end&&x.start&&diff(x.date,todayS())<=1).sort((a,b)=>(a.date+(a.kind==='malam'&&hm2m(a.end)<hm2m(a.start)?'~':'')+a.end).localeCompare(b.date+(b.kind==='malam'&&hm2m(b.end)<hm2m(b.start)?'~':'')+b.end)).pop();
+  const st=lw?`<small>bangun jam ${esc(String(lw.end).replace(':','.'))} · ${slPend(lw.id)?'<span class="sl-pend">menyimpan ke Sheet…</span>':'<span class="sl-ok">tersimpan ✓</span>'}</small>`:'';
+  return `<div class="sleep-now"><img alt="" src="${fe('Crescent moon')}"><div class="tx"><b>Gia sedang bangun</b>${st}</div><button class="primary" type="button" data-act="sleep">Tidur</button></div>`}
 const AC_L={main:'Main',mandi:'Mandi',jemur:'Jemur / matahari',tummy:'Tummy time',jalan:'Jalan-jalan',lain:'Aktivitas lain'},AC_I={main:'Teddy bear',mandi:'Bathtub',jemur:'Sun',tummy:'Baby',jalan:'Baby bottle',lain:'Sparkles'};
 const acName=a=>a.kind==='lain'&&a.what?a.what:(AC_L[a.kind]||a.kind);
 const ED_TAB={supps:'suplemen',foods:'makan',issues:'keluhan',stools:'bab',growth:'tumbuh',sleeps:'tidur',activities:'aktivitas',meds:'dokter',history:'dokter'};
@@ -1556,7 +1564,7 @@ function renderAct(){const list=D.activities.slice().sort((a,b)=>(b.date+(b.time
   Object.keys(g).forEach(d=>{o+=`<div class="day">${dow(d)}, ${fmt(d)}</div>`;g[d].forEach(a=>{o+=`<div class="entry"><div class="ico" style="background:var(--good-soft)"><img alt="" loading="lazy" src="${fe(AC_I[a.kind]||'Teddy bear')}"></div><div class="what"><div class="meta">${esc(a.time||'')}</div><b>${esc(acName(a))}</b>${a.dur?`<div class="small muted">${esc(a.dur)} menit</div>`:''}${a.note?'<div class="small muted" style="margin-top:4px">'+esc(a.note)+'</div>':''}</div><div class="act">${delBtn('activities',a.id)}</div></div>`})});
   $('act-list').innerHTML=o}
 function renderSleep(){
-  const h=sleepNowHTML();$('sleep-now-t').innerHTML=h;$('sleep-now-r').innerHTML=slOngoing()?h:'';
+  paintSleepNow();
   const T=todayS();let w='<table class="sl-week"><thead><tr><th>Hari</th><th>Siang</th><th>Malam</th><th>Total</th></tr></thead><tbody>';
   for(let i=0;i<7;i++){const d=fromN(dayN(T)-i),si=D.sleeps.filter(z=>z.date===d&&z.end&&z.kind!=='malam'),a=slDay(d,'siang'),b=slDay(d,'malam');
     w+=`<tr><td>${i?dow(d)+', '+fmt(d):'Hari ini'}</td><td>${a?durShort(a)+' <span class="muted small">('+si.length+'x)</span>':'<span class="muted">-</span>'}</td><td>${b?durShort(b):'<span class="muted">-</span>'}</td><td class="dur">${a+b?durShort(a+b):'-'}</td></tr>`}
@@ -2078,7 +2086,7 @@ document.addEventListener('submit',async e=>{if(e.target.id!=='f-rem')return;e.p
 document.addEventListener('submit',async e=>{if(e.target.id!=='f-routine')return;e.preventDefault();const n=$('rt-name').value.trim();if(!n)return;await save('routine',{name:n,dose:$('rt-dose').value.trim(),slot:'',sort:Date.now()/1e12+5,hidden:false},slug(n)+'-'+uid().slice(0,3));toast('Rutin ditambah')});
 $('st-bs').innerHTML=[1,2,3,4,5,6,7].map(n=>`<button type="button" data-bs="${n}" aria-pressed="false" aria-label="${esc(bsFull(n))}"><svg viewBox="0 0 34 22" fill="#B07A47" aria-hidden="true">${BS_SVG[n-1]}</svg>${n}</button>`).join('');
 $('st-bs').addEventListener('click',e=>{const b=e.target.closest('[data-bs]');if(!b)return;bs=+b.dataset.bs;$('st-bs').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));$('st-bs-cap').innerHTML='<b>'+bs+' · '+(bs<=2?'keras':bs<=4?'normal':'lembek / cair')+'</b><br>'+esc(BS_DESC[bs-1])});
-['fo-date','is-date','st-date','gr-date','md-date','sl-date','ac-date','sp-date','fl-date'].forEach(i=>$(i).value=todayS());$('sl-kind').value=slKindNow();$('sl-kind').dispatchEvent(new Event('change'));setInterval(()=>{if(document.visibilityState==='visible'){if(slOngoing()){const h=sleepNowHTML();$('sleep-now-t').innerHTML=h}renderHome()}},60000);
+['fo-date','is-date','st-date','gr-date','md-date','sl-date','ac-date','sp-date','fl-date'].forEach(i=>$(i).value=todayS());$('sl-kind').value=slKindNow();$('sl-kind').dispatchEvent(new Event('change'));setInterval(()=>{if(document.visibilityState==='visible'){paintSleepNow();renderHome()}},60000);
 $('f-food').addEventListener('submit',async e=>{e.preventDefault();
   const items=$('fo-items').value.trim();if(!items)return;
   const ok=await saveOrEdit('foods',{date:$('fo-date').value,meal:$('fo-meal').value,kind:$('fo-kind').value,items,tags:parseTags(items),amount:$('fo-amount').value.trim(),asi:$('fo-asi').value.trim(),appetite:$('fo-app').value,note:$('fo-note').value.trim(),src:'jurnal'});
