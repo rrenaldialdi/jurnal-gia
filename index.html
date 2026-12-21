@@ -186,7 +186,7 @@ fieldset legend{text-transform:uppercase;letter-spacing:.1em;font-size:10.5px}
 .sheet .sh-l{font-size:13px;font-weight:700;color:var(--ink)}
 .sheet .sh-m{font-size:11.5px;color:var(--muted);line-height:1.2}
 .sheet .sh-m.has{color:var(--accent);font-weight:700}
-.sheet button[data-quick="tumbuh"]{grid-column:span 2}
+
 .sheet button:active,#sheet button:active{background:var(--surface3)}
 @media (prefers-reduced-motion:reduce){.sheet,.sheet button{transform:translate(-50%,0)!important;transition:opacity .12s linear!important}.sheet button{transform:none!important}}
 #growth-list td.gr-d{white-space:nowrap}
@@ -568,6 +568,26 @@ body.xmas .age-pill{border-color:rgba(246,207,114,.45)}
 .fs-b{position:relative;height:8px;border-radius:99px;background:var(--surface3)}.fs-b span{position:absolute;inset:0 auto 0 0;border-radius:99px;background:var(--accent)}.fs-b span.hi{background:var(--warn)}
 .fs-b i{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--muted);border-radius:2px}
 .fs-p{font-weight:700;font-size:13px;text-align:right}
+
+/* Cek suara */
+#snd{position:fixed;inset:0;z-index:41;background:rgba(0,0,0,.62);display:flex;align-items:flex-end;justify-content:center;animation:fadein .15s}#snd[hidden]{display:none}
+.snd-seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--surface2);border-radius:99px;padding:4px;margin:2px 0 16px}
+.snd-seg button{min-height:40px;border-radius:99px;background:none;box-shadow:none;color:var(--muted);font-weight:700}
+.snd-seg button[aria-pressed="true"]{background:var(--surface3);color:var(--ink)}
+.snd-v{border-radius:22px;padding:18px 18px 16px;background:var(--surface2);text-align:center;transition:background .3s}
+.snd-v.ok{background:var(--good-soft)}.snd-v.warn{background:var(--warn-soft)}.snd-v.bad{background:var(--bad-soft)}
+.snd-n{font:400 64px/1 var(--font-display);font-variant-numeric:tabular-nums;letter-spacing:-1px}.snd-n small{font:700 18px var(--font-body);margin-left:4px;color:var(--muted)}
+.snd-v.ok .snd-n,.snd-v.ok #snd-vt{color:var(--good)}.snd-v.warn .snd-n,.snd-v.warn #snd-vt{color:var(--warn)}.snd-v.bad .snd-n,.snd-v.bad #snd-vt{color:var(--bad)}
+#snd-vt{display:block;font-size:17px;font-weight:800;margin-top:8px}#snd-vd{font-size:13.5px;color:var(--ink);margin-top:4px;min-height:1.3em}
+.snd-bar{position:relative;margin:18px 2px 4px}
+#snd-bands{display:flex;height:10px;border-radius:99px;overflow:hidden}#snd-bands span.ok{background:var(--good)}#snd-bands span.warn{background:var(--warn)}#snd-bands span.bad{background:var(--bad)}
+#snd-mk{position:absolute;top:-5px;width:4px;height:20px;margin-left:-2px;border-radius:3px;background:var(--ink);box-shadow:0 0 0 2px var(--surface);transition:left .12s linear}
+.snd-ax{display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
+.snd-st{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0}.snd-st div{background:var(--surface2);border-radius:14px;padding:10px 12px;font-size:12.5px;color:var(--muted)}.snd-st b{display:block;font-size:20px;color:var(--ink)}
+#snd-go{width:100%;min-height:50px}
+#snd-ref,.snd-note{font-size:12.5px;color:var(--muted);margin-top:12px}
+.snd-cal{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:12.5px;color:var(--muted)}.snd-cal button{min-height:32px;min-width:40px;padding:0 10px}.snd-cal b{min-width:34px;text-align:center;color:var(--ink)}
+.snd-link{margin:-4px 0 14px;min-height:40px;width:100%}
 </style>
 <style>body{margin:0}[hidden]{display:none!important}img{max-width:100%}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
 </head>
@@ -590,6 +610,7 @@ body.xmas .age-pill{border-color:rgba(246,207,114,.45)}
     <button type="button" data-quick="aktivitas" data-focus=""><img alt="" src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Teddy%20bear/Flat/teddy_bear_flat.svg"><span class="sh-l">Aktivitas</span><small class="sh-m" data-meta="aktivitas"></small></button>
     <button type="button" data-quick="keluhan" data-focus="is-title"><img alt="" src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Lotion%20bottle/Flat/lotion_bottle_flat.svg"><span class="sh-l">Kondisi</span><small class="sh-m" data-meta="keluhan"></small></button>
     <button type="button" data-quick="tumbuh" data-focus="gr-w"><img alt="" src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Balance%20scale/Flat/balance_scale_flat.svg"><span class="sh-l">Tumbuh kembang</span><small class="sh-m" data-meta="tumbuh"></small></button>
+    <button type="button" data-act="snd-open"><img alt="" src="https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@1ffb34c752ecf5d402f04cfb4b392c77f57c54bc/assets/Speaker%20high%20volume/Flat/speaker_high_volume_flat.svg"><span class="sh-l">Cek suara</span><small class="sh-m">aman buat Gia?</small></button>
   </div>
   <div id="banner"></div>
 
@@ -689,6 +710,7 @@ body.xmas .age-pill{border-color:rgba(246,207,114,.45)}
 
   <section class="panel" id="p-tidur">
     <div id="sleep-now-t"></div>
+    <button type="button" class="ghost snd-link" data-act="snd-open" data-mode="tidur">Cek suara kamar tidur</button>
     <form class="card" id="f-sleep" autocomplete="off">
       <h2 style="margin-bottom:4px">Catat tidur</h2>
       <p class="muted small" style="margin:0 0 12px">Buat isi manual kalau lupa tekan tombol.</p>
@@ -833,6 +855,16 @@ body.xmas .age-pill{border-color:rgba(246,207,114,.45)}
     <button type="button" class="bi" data-grp="rep" aria-haspopup="menu" aria-expanded="false" aria-controls="gmenu"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4.5h6v2.5H9z"/><path d="M7.5 5.5H6a1.5 1.5 0 0 0-1.5 1.5v12A1.5 1.5 0 0 0 6 20.5h12a1.5 1.5 0 0 0 1.5-1.5V7A1.5 1.5 0 0 0 18 5.5h-1.5"/><path d="M8.5 12.5l2 2 4.5-4.5"/></svg></i><span>Laporan<svg class="car" viewBox="0 0 10 10" aria-hidden="true"><path d="M2 6.5 5 3.5l3 3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></button>
 </nav>
 <div id="gmenu-bg" hidden></div><div id="gmenu" role="menu" hidden></div>
+<div id="snd" hidden role="dialog" aria-modal="true" aria-labelledby="snd-t"><div class="edm-card"><div class="edm-top"><b id="snd-t">Cek suara sekitar</b><button type="button" class="ghost icon-btn" data-act="snd-close" aria-label="Tutup">✕</button></div>
+<div class="snd-seg" role="group" aria-label="Kondisi Gia"><button type="button" data-sndm="bangun" aria-pressed="true">Gia lagi bangun</button><button type="button" data-sndm="tidur" aria-pressed="false">Gia lagi tidur</button></div>
+<div class="snd-v" id="snd-v" role="status" aria-live="polite"><div class="snd-n"><span id="snd-db">--</span><small>dB</small></div><span id="snd-vt">Ketuk Mulai ukur</span><div id="snd-vd"></div></div>
+<div class="snd-bar"><div id="snd-bands"></div><i id="snd-mk"></i></div><div class="snd-ax"><span>30</span><span>50</span><span>70</span><span>90</span><span>110 dB</span></div>
+<div class="snd-st"><div>Rata-rata<b id="snd-avg">--</b></div><div>Paling keras<b id="snd-max">--</b></div></div>
+<button type="button" class="primary" id="snd-go">Mulai ukur</button>
+<p id="snd-ref"></p>
+<p class="snd-note">Pegang HP di dekat posisi Gia, mikrofon jangan ditutup tangan. Angka dari mikrofon HP itu perkiraan dan bisa meleset sekitar 5 sampai 10 dB. Suara tidak direkam dan tidak disimpan.</p>
+<div class="snd-cal">Kalibrasi<button type="button" class="ghost" data-sndc="-1" aria-label="Kurangi 1 dB">−</button><b id="snd-off">+0</b><button type="button" class="ghost" data-sndc="1" aria-label="Tambah 1 dB">+</button><span>dB, kalau punya alat ukur pembanding</span></div>
+</div></div>
 <div id="pnm" hidden role="dialog" aria-modal="true" aria-labelledby="pnm-t"><div class="edm-card"><div class="edm-top"><b id="pnm-t">Yang baru di Jurnal Gia</b><button type="button" class="ghost icon-btn" data-act="pn-close" aria-label="Tutup">✕</button></div><div class="pn-v"><h3>17 Nov<span>Terbaru</span></h3><ul><li>Catatan dan Tulis digabung jadi satu menu Catatan yang menyala di navigasi bawah. Ketuk, pilih jenisnya, langsung bisa nulis atau lihat riwayatnya.</li><li>Tiap pilihan di menu Catatan nunjukin sudah berapa kali dicatat hari ini.</li><li>Buka halaman catatan ga langsung munculin keyboard lagi. Keyboard baru keluar pas kolomnya diketuk.</li><li>Tumbuh kembang pindah ke dalam menu Catatan. Navigasi bawah tinggal Beranda, Catatan, Laporan.</li><li>Menu Laporan muncul dari tombolnya di bawah, tab di atas layar dihapus.</li><li>Tombol tidur jadi lebih ringkas: Tidur dan Bangun, dan kartunya lebih kecil.</li><li>Form catat sekarang dilipat. Ketuk judulnya (tombol +) buat buka, jadi riwayat langsung kelihatan.</li><li>Riwayat cuma nampilin 7 hari terakhir, sisanya lewat tombol Lihat 7 hari sebelumnya.</li><li>Suplemen punya kalender 14 hari, langsung kelihatan hari yang kelewat.</li><li>Pola dan pertanyaan dokter diberi tanda tanggal ditulis, tiap poin bisa dibuka buat baca lengkap.</li><li>Timeline dobel di Grafik dihapus, grafik per jam lebih besar dan gampang dibaca.</li><li>Kartu tidur yang baru mulai sekarang tulis "baru mulai", bukan 0m.</li><li>Perbaikan tidur: catatan yang gagal terkirim karena server Google sedang gangguan sekarang dikirim ulang otomatis, tidak hilang lagi. Kalau tetap gagal, muncul pita merah dengan tombol Kirim ulang.</li><li>Tidur yang lupa ditutup (siang lebih dari 6 jam, malam lebih dari 16 jam) tidak lagi ditutup dengan tombol Bangun. Muncul kartu "belum ditutup" untuk isi jam bangunnya.</li><li>Kartu Bangun di Beranda sekarang menunjukkan jam bangun, dan tidur malam yang tercatat di tanggal bangun tidak lagi muncul sebagai "baru".</li><li>Catatan baru: Cairan. Catat ASI perah, ASI langsung, susu formula, air putih, atau minuman lain, lengkap dengan ml. Total hari ini dan 7 hari terakhir langsung kelihatan, dan ikut masuk ke timeline dan Export Excel.</li><li>Lebih rapi di Safari iPhone: kolom tanggal dan jam tidak melebar keluar lagi, ada ikon kalender dan jam, tombol tidak memunculkan menu salin saat ditekan lama, dan ada efek tekan seperti app.</li><li>Bisa dipasang ke Home Screen lewat Safari (Share, Add to Home Screen): ada ikon Jurnal Gia, kebuka full screen, dan halaman tetap bisa dibuka saat sinyal hilang.</li><li>Pengingat makan di Beranda dibikin ringkas: titik kuning berkedip plus tombol tiap makan yang belum dicatat, termasuk yang kemarin. Pagi dihitung lewat jam 10, siang lewat jam 14, sore lewat jam 18.30.</li><li>Navigasi bawah sekarang punya efek gelembung: ikonnya membal dan gelembung kecil naik tiap diketuk.</li><li>Pola: jumlah bahan yang sudah Gia coba tampil di atas, daftar bahan dipendekkan jadi 8 teratas dengan tombol Lihat semua.</li><li>Label lama dirapikan: Mommy, Kondisi, Untuk dokter.</li><li>Aktivitas Lainnya sekarang bisa diisi namanya, dan nama itu yang muncul di riwayat.</li><li>Tombol pilihan cepat Vitamin D di Suplemen dihapus. Nama suplemen yang pernah dicatat tetap muncul sebagai saran saat mengetik.</li><li>Riwayat Tumbuh kembang lebih rapi: satuan kg dan cm ada di bawah angkanya.</li></ul></div><div class="pn-v"><h3>16 Nov</h3><ul><li>Laporan: export tinggal PDF dan Excel. PDF-nya sekarang didesain ala Jurnal Gia, lengkap dengan grafik, sebaran BAB, foto pup, dan catatan harian.</li><li>Obat dan suplemen di Laporan dihapus, pakai halaman Suplemen.</li><li>Tombol + sekarang namanya Tulis, menu Tumbuh Kembang di bawah jadi Tumbang.</li><li>Sapaan dan menu jadi Mommy dan Daddy.</li><li>62 foto pup masuk sesuai tanggal dan jamnya, semua kotak 1:1. Foto BAB baru otomatis dipotong kotak.</li><li>Foto pup yang sempat error sudah diganti.</li><li>Timeline Beranda bisa digeser ke hari lain.</li><li>Kondisi: pilihan seberapa parah dihapus, keluhan perut dan makan tidak dobel lagi di riwayat Kondisi.</li><li>Ketuk Beranda 3 kali buat buka catatan update ini.</li></ul></div><div class="pn-v"><h3>Sebelumnya</h3><ul><li>Export Excel ke samping, satu baris per hari: menu, suplemen, BAB, tidur, respon, aktivitas.</li><li>Semua riwayat tinggal ketuk untuk ubah atau hapus, lewat popup.</li><li>Keluhan jadi Kondisi, ada pilihan Lagi bagus.</li><li>Catatan Suplemen baru, Reminder seperti app reminder biasa.</li><li>Grafik dan timeline harian pindah ke Laporan.</li><li>Data 9 sampai 12 Nov dari spreadsheet sudah masuk.</li><li>Navigasi bawah baru dengan tombol + di tengah, plus catatan Aktivitas.</li></ul></div></div></div>
 <div id="edm" hidden role="dialog" aria-modal="true" aria-labelledby="edm-t"><div class="edm-card"><div class="edm-top"><b id="edm-t">Ubah catatan</b><button type="button" class="ghost icon-btn" data-act="edit-cancel" aria-label="Tutup">✕</button></div><div id="edm-body"></div><div id="edm-foot"></div></div></div>
 <div id="toast" hidden></div>
@@ -2182,6 +2214,47 @@ function fruitStool(){const el=$('fruit-stool');if(!el)return;
   el.innerHTML=h}
 
 setInterval(()=>{try{renderBanner()}catch(e){}},30000);
+/* ---------- Cek suara (desibel) ---------- */
+const SND={on:false,mode:'bangun',off:100};
+try{const o=+localStorage.getItem('gia-snd-off');if(o>40&&o<160)SND.off=o}catch(e){}
+const SND_Z={tidur:[[50,'ok','Aman untuk tidur','Cukup tenang buat Gia tidur.'],[60,'warn','Agak berisik','Bisa bikin Gia susah nyenyak. Coba kecilkan sumber suaranya atau tutup pintu.'],[999,'bad','Terlalu berisik untuk tidur','Jauhkan Gia dari sumber suara atau matikan dulu.']],
+ bangun:[[70,'ok','Aman','Setara ngobrol biasa. Aman buat telinga Gia.'],[85,'warn','Keras, batasi','Boleh sebentar, tapi jangan berjam-jam. Kalau bisa, menjauh atau kecilkan.'],[999,'bad','Terlalu keras','Bisa merusak pendengaran bayi. Bawa Gia menjauh sekarang.']]};
+function sndZone(db){return SND_Z[SND.mode].find(z=>db<z[0])}
+function sndUI(){const v=SND.cur;const el=$('snd-db');if(!el)return;
+  if(v==null){el.textContent='--';$('snd-v').className='snd-v';$('snd-vt').textContent=SND.err||'Ketuk Mulai ukur';$('snd-vd').textContent='';$('snd-mk').style.left='0%';return}
+  const z=sndZone(v);el.textContent=Math.round(v);$('snd-v').className='snd-v '+z[1];$('snd-vt').textContent=z[2];$('snd-vd').textContent=z[3];
+  $('snd-mk').style.left=Math.max(0,Math.min(100,(v-30)/(110-30)*100))+'%';
+  $('snd-avg').textContent=SND.n?Math.round(10*Math.log10(SND.e/SND.n)):'--';$('snd-max').textContent=SND.max!=null?Math.round(SND.max):'--'}
+function sndBands(){const b=$('snd-bands');if(!b)return;const zs=SND_Z[SND.mode];let lo=30,h='';zs.forEach(z=>{const hi=Math.min(110,z[0]);h+=`<span class="${z[1]}" style="width:${(hi-lo)/80*100}%"></span>`;lo=hi});b.innerHTML=h;
+  $('snd-ref').textContent=SND.mode==='tidur'?'Patokan tidur: di bawah 50 dB di dekat kasur Gia. Batas 50 dB ini juga dipakai untuk mesin white noise bayi.':'Patokan bangun: rata-rata di bawah 70 dB. Mulai 85 dB bisa merusak pendengaran kalau lama.'}
+async function sndStart(){SND.err='';
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){SND.err='Browser ini tidak bisa pakai mikrofon.';sndUI();return}
+  try{SND.stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}})}
+  catch(e){SND.err=/denied|not ?allowed|permission/i.test(e&&(e.name+e.message))?'Izin mikrofon ditolak. Izinkan mikrofon untuk situs ini di pengaturan browser.':'Mikrofon tidak bisa dibuka.';sndUI();return}
+  const AC=window.AudioContext||window.webkitAudioContext;SND.ctx=new AC();try{await SND.ctx.resume()}catch(e){}
+  const src=SND.ctx.createMediaStreamSource(SND.stream),an=SND.ctx.createAnalyser();an.fftSize=2048;src.connect(an);SND.an=an;
+  const buf=new Float32Array(an.fftSize);SND.cur=null;SND.max=null;SND.e=0;SND.n=0;SND.on=true;let sm=null,lt=performance.now(),lu=0;
+  const loop=t=>{if(!SND.on)return;an.getFloatTimeDomainData(buf);let s=0;for(let i=0;i<buf.length;i++)s+=buf[i]*buf[i];
+    const rms=Math.sqrt(s/buf.length),db=Math.max(20,Math.min(120,20*Math.log10(rms||1e-9)+SND.off)),dt=(t-lt)/1000;lt=t;
+    const a=1-Math.exp(-Math.max(dt,.001)/.125);sm=sm==null?db:sm+a*(db-sm);
+    if(t-lu>120){lu=t;SND.cur=sm;SND.max=SND.max==null?sm:Math.max(SND.max,sm);SND.e+=Math.pow(10,sm/10);SND.n++;sndUI()}
+    SND.raf=requestAnimationFrame(loop)};SND.raf=requestAnimationFrame(loop);
+  $('snd-go').textContent='Berhenti';$('snd-go').dataset.on='1'}
+function sndStop(){SND.on=false;cancelAnimationFrame(SND.raf);try{SND.stream&&SND.stream.getTracks().forEach(t=>t.stop())}catch(e){}try{SND.ctx&&SND.ctx.close()}catch(e){}SND.stream=SND.ctx=null;
+  const g=$('snd-go');if(g){g.textContent='Mulai ukur';delete g.dataset.on}}
+function openSnd(mode){toggleSheet(false);SND.mode=mode||(slOngoing()?'tidur':'bangun');$('snd').hidden=false;document.body.style.overflow='hidden';
+  $('snd').querySelectorAll('[data-sndm]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.sndm===SND.mode?'true':'false'));$('snd-off').textContent=(SND.off>=100?'+':'')+(SND.off-100);
+  sndBands();SND.cur=null;SND.err='';sndUI();sndStart()}
+function closeSnd(){sndStop();$('snd').hidden=true;document.body.style.overflow=''}
+document.addEventListener('click',e=>{
+  if(e.target.closest('[data-act="snd-open"]')){openSnd(e.target.closest('[data-act="snd-open"]').dataset.mode||'');return}
+  if(!e.target.closest('#snd'))return;
+  if(e.target.id==='snd'||e.target.closest('[data-act="snd-close"]')){closeSnd();return}
+  const m=e.target.closest('[data-sndm]');if(m){SND.mode=m.dataset.sndm;$('snd').querySelectorAll('[data-sndm]').forEach(b=>b.setAttribute('aria-pressed',b===m?'true':'false'));sndBands();sndUI();return}
+  if(e.target.closest('#snd-go')){SND.on?sndStop():(SND.max=null,sndStart());return}
+  const c=e.target.closest('[data-sndc]');if(c){SND.off=Math.max(60,Math.min(140,SND.off+ +c.dataset.sndc));try{localStorage.setItem('gia-snd-off',SND.off)}catch(x){}$('snd-off').textContent=(SND.off>=100?'+':'')+(SND.off-100);return}});
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible'&&SND.on)sndStop()});
+
 setTab((location.hash||'').slice(1)||'ringkasan');start();
 })();
 </script>
